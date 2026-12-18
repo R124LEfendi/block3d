@@ -1,0 +1,150 @@
+{
+  "gal-b-archery-target-5202": {
+    "file": "models/gal-b-archery-target-5202.glb",
+    "page": null,
+    "triangles": 113503,
+    "meshes": 4,
+    "animations": [],
+    "sha256": "978af4154eb14c977f54f01043c43bc4c9da10bbb10d1b50686960c29909324e"
+  },
+  "gal-b-scale-5510": {
+    "file": "models/gal-b-scale-5510.glb",
+    "page": "https://pixabay.com/zh/3d-models/scale-balance-weigh-trade-barter-5510/",
+    "triangles": 7774,
+    "meshes": 4,
+    "animations": [],
+    "sha256": "0584ebe2bed2da186f2f0884e253ab58135de65fc49247ffc4e2cf181003cfaf"
+  },
+  "gal-b-taco-stand-6638": {
+    "file": "models/gal-b-taco-stand-6638.glb",
+    "page": "https://pixabay.com/3d-models/taco-stand-mexican-food-6638/",
+    "triangles": 160659,
+    "meshes": 73,
+    "animations": [],
+    "sha256": "04849c44e8cdb0eeaa557ec85ea2ff05f19645e5d2f0780b0c68759e07ddbf00"
+  },
+  "jaykthesnayk-chicken-6650": {
+    "file": "models/jaykthesnayk-chicken-6650.glb",
+    "page": "https://pixabay.com/3d-models/chicken-bird-farm-animal-hen-barn-6650/",
+    "triangles": 230464,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "25114184ed419390c33fb5248a0b0db7155378e86e557cd26e3e444ea8902232"
+  },
+  "jaykthesnayk-duck-6505": {
+    "file": "models/jaykthesnayk-duck-6505.glb",
+    "page": "https://pixabay.com/es/3d-models/pato-naturaleza-p%C3%A1jaro-animal-6505/",
+    "triangles": 9416,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "f98c7db6a614def8ab8fbeb585a528d0b4f1715ab7976c9ba36f9d1f726741a6"
+  },
+  "jerryblessed-eagle-5042": {
+    "file": "models/jerryblessed-eagle-5042.glb",
+    "page": null,
+    "triangles": 1373,
+    "meshes": 24,
+    "animations": [],
+    "sha256": "d9b8ff1df4b701a1fe207b70a3bc4318e0a9c2a08f886b03cbbea1b01a149e82"
+  },
+  "motasim-aziz-iyi-ladder-4046": {
+    "file": "models/motasim-aziz-iyi-ladder-4046.glb",
+    "page": "https://pixabay.com/3d-models/ladder-home-tool-workshop-store-4046/",
+    "triangles": 132,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "7a46fb12f018d51abd816571546a21f3766833874a4e7f0185bd67a9902fe53b"
+  },
+  "niknet_art-pigeon-3225": {
+    "file": "models/niknet_art-pigeon-3225.glb",
+    "page": "https://pixabay.com/fr/3d-models/pigeon-oiseau-urbain-ailes-plumes-3225/",
+    "triangles": 12242,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "569b330a7b957b92b342ddda21a8a1d352dc4e27c996cbae3e2cae7843cee194"
+  },
+  "pixellabs-glb-3347": {
+    "file": "models/pixellabs-glb-3347.glb",
+    "page": "https://pixabay.com/3d-models/glb-robot-cute-robot-cartoon-robot-3347/",
+    "triangles": 50000,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "8ec3d5cdfb2471130c6dd958916166aac38a795d73ab79e01b4b93a50185caf3"
+  },
+  "pixellabs-glb-3393": {
+    "file": "models/pixellabs-glb-3393.glb",
+    "page": null,
+    "triangles": 50000,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "226227444dece6befb30b24edd98e6cf7eab7b14725985990658ad0032819234"
+  },
+  "pixellabs-jute-bags-5031": {
+    "file": "models/pixellabs-jute-bags-5031.glb",
+    "page": null,
+    "triangles": 50164,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "af25db142533fb6b86a2d80dbacd7c11d1bce94d7e6ef22f89b410c1e52c1a5c"
+  },
+  "pixellabs-scroll-3468": {
+    "file": "models/pixellabs-scroll-3468.glb",
+    "page": "https://pixabay.com/3d-models/scroll-ancient-scroll-parchment-3468/",
+    "triangles": 50000,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "8980d89dc29e7fdf8e44726be9f4aa94715c1e96db87e3118ed3012bbb3230ea"
+  },
+  "quaternius_cc0-cart-801": {
+    "file": "models/quaternius_cc0-cart-801.glb",
+    "page": "https://pixabay.com/es/3d-models/carro-vag%C3%B3n-madera-brown-801/",
+    "triangles": 2660,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "56df0000e00e94bf3a2ca6448704f6b1cc601e0b485f7c699ecdeb6373533cc1"
+  },
+  "quaternius_cc0-chick-816": {
+    "file": "models/quaternius_cc0-chick-816.glb",
+    "page": "https://pixabay.com/3d-models/chick-bird-animal-yellow-cute-816/",
+    "triangles": 1944,
+    "meshes": 1,
+    "animations": [
+      "Attack",
+      "Death",
+      "Idle",
+      "Idle_Peck",
+      "Run"
+    ],
+    "sha256": "17800a2d5bc9a4ffaa0601b4edc04847e7b6fa34a3441c143450b7cf7d64d694"
+  },
+  "quaternius_cc0-chicken-817": {
+    "file": "models/quaternius_cc0-chicken-817.glb",
+    "page": "https://pixabay.com/es/3d-models/pollo-p%C3%A1jaro-animal-brown-granja-817/",
+    "triangles": 2160,
+    "meshes": 1,
+    "animations": [
+      "Attack",
+      "Death",
+      "Idle",
+      "Idle_Peck",
+      "Run"
+    ],
+    "sha256": "1d16ccc3a3423321ffb274abc2a9178a5b52a703a86c301223a1ce4ac9536576"
+  },
+  "quaternius_cc0-door-933": {
+    "file": "models/quaternius_cc0-door-933.glb",
+    "page": "https://pixabay.com/3d-models/door-wood-brown-entrance-stylized-933/",
+    "triangles": 1028,
+    "meshes": 3,
+    "animations": [],
+    "sha256": "943ead2e5767d7951ec17d88bb1fac163123cc2e25c67eafbcef74da030db283"
+  },
+  "quaternius_cc0-door-934": {
+    "file": "models/quaternius_cc0-door-934.glb",
+    "page": "https://pixabay.com/es/3d-models/puerta-madera-brown-entrada-934/",
+    "triangles": 848,
+    "meshes": 3,
+    "animations": [],
+    "sha256": "afabaa297f20b9b351e394ec2c0f60473723004a9853af2fca2d3cd01fd897b0"
+  }
+}

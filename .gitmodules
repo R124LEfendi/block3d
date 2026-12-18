@@ -1,0 +1,3 @@
+[submodule "assets/library"]
+	path = assets/library
+	url = https://github.com/R124LEfendi/block3d-assets.git

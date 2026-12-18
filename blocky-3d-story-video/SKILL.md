@@ -16,6 +16,13 @@ One persistent working folder holds the engine, every video's project and the le
 
 At the start of every session in the studio, read `lab/lessons.md`. It overrides the defaults in this skill where they differ.
 
+## Block3D repository
+When the parent directory contains [PRODUKSI.md](../PRODUKSI.md), follow its project checklist and [asset plan](../UPGRADE.md) alongside these stages. Work in a separate studio copy. Keep the Vite preview and Remotion project formats separate.
+- For the two YouTube editions use [the channel presets](../channels/README.md) and `scripts/init-episode.py` from the repository root instead of copying the example in stage 2. Keep separate casts, word timings, captions and mixes.
+- Set `STORY_LANGUAGE=id` for Indonesian alignment and audio QA. The default is English. The sample script checker uses English phrasing, so document language-specific exceptions and check Indonesian storytelling and pacing by hand.
+- For a studio in `blocky-studio/`, consult the [recording catalogue](../extra-sounds/INDEX.md). From the studio, run `python3 ../scripts/sounds.py prepare projects/<name>` before each build, then `python3 ../scripts/check-story.py projects/<name>` after the build. Review the flagged shots and the frame numbers in `review-frames.tsv`. Use `review.generated.json` for motion tests before the mix exists.
+- After mixing, repeat the check with `--mix`. Review the recording credits against the finished mix before release.
+
 ## The pipeline
 Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.** Do not run ahead: each later stage depends on what was approved. If the user changes something after a gate, redo the stages after it.
 
@@ -120,7 +127,7 @@ While `lab/config.json` has `"self_improve": true`: write `lab/reports/<name>.md
 ## What this skill cannot do
 - 9 sets and 8 lighting looks exist (`references/catalogue.md`); a story has to be staged in those or the engine extended (`references/extending.md`).
 - Three looks are calibrated against the target; the others may need per-shot `lookOverrides`.
-- The narration is recorded by the user. Sound effects are two synthesised sounds (a low hit and a whoosh).
+- The user supplies the narration. The mixer synthesises a hit and a whoosh and reads other effects from local WAV files.
 - The score measures style statistics plus a visual review. It is evidence, not proof of likeness.
 
 ## Reference files

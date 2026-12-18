@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "skin": "#C68F68",
+    "hair": { "style": "spikyTop", "color": "#282041" },
+    "outfit": {
+      "torso": { "kind": "varsity", "color": "#1451AD", "strip": "#74F5E3", "trim": "#102855" },
+      "sleeves": { "color": "#24B6AF", "cuff": "#102855" },
+      "legs": { "color": "#24314E", "shoes": "#F5F2DA" }
+    }
+  }
+}

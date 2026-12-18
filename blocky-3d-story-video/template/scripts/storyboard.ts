@@ -39,7 +39,9 @@ shots.forEach((s, i) => {
     return `${a.character}${faces ? ` [${faces}]` : ""}${clips ? ` (${clips})` : ""}`;
   }).join("; ") || "—";
   const extras = [...(s.crowds ?? []).map((c: any) => `${c.count} ${c.palette} crowd`), ...(s.vfx ?? []).map((v: any) => v.type)].join(", ");
-  const snd = sounds.filter((x) => Math.round(x.t * FPS) === start).map((x) => x.type).join(", ");
+  const snd = sounds
+    .filter((x) => x.t * FPS >= start - 1e-6 && x.t * FPS < end - 1e-6)
+    .map((x) => `${x.type} (+${(x.t - start / FPS).toFixed(2)}s)`).join(", ");
   rows.push(`| ${i + 1} | ${(start / FPS).toFixed(2)} | ${(s.frames / FPS).toFixed(2)} | ${line || "(silent)"} | ${s.set} | ${s.look} | ${who} | ${extras || "—"} | ${describeCamera(s)} | ${snd || "—"} |`);
   // the storyboard frame: this shot reduced to one frame, showing its middle
   const { frames, ...rest } = s;

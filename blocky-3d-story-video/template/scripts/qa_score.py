@@ -99,7 +99,7 @@ def analyse(src, with_audio=True, transcribe=True):
             if transcribe:
                 try:
                     from faster_whisper import WhisperModel
-                    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language="en")
+                    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language=os.getenv("STORY_LANGUAGE", "en"))
                     ws = [w for s in segs for w in s.words]
                     if len(ws) > 3:
                         gaps = [ws[i + 1].start - ws[i].end for i in range(len(ws) - 1)]; p = [g for g in gaps if g >= 0.15]

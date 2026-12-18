@@ -1,6 +1,13 @@
 BLOCKY 3D STORY VIDEO - a skill for Claude
 ===========================================
 
+Block3D repository guide
+  UPGRADE.md     Materials, GLB intake and responsibilities
+  PRODUKSI.md    Remotion stages, commands and quality review
+  STUDIO.md      Separate Vite preview and export
+  assets/README.md   Clone with --recurse-submodules to fetch private audio and models
+  channels/README.md   Global and Indonesian YouTube editions
+
 Makes narrated, captioned story shorts with blocky toy characters in a 3D town, rendered entirely in code on your own
 computer. No AI image or video generators are used. Claude runs the whole production with you, step by step:
 
@@ -9,10 +16,10 @@ computer. No AI image or video generators are used. Claude runs the whole produc
 You approve each step before the next one starts.
 
 
-WHAT IS IN THIS ZIP
--------------------
-  blocky-3d-story-video.skill   the skill itself (install this)
-  extra-sounds/                 10 public-domain sound effects (rain, fire, thunder, crowds ...) with their credits
+WHAT IS IN THIS REPOSITORY
+--------------------------
+  blocky-3d-story-video/        skill, references and Remotion template
+  extra-sounds/                 10 CC0 WAVs and a catalogue of 87 Pixabay MP3s in the private submodule
   README.txt                    this file
 
 
@@ -31,8 +38,8 @@ HOW TO INSTALL
      (in Claude Code: unzip the .skill file - it is an ordinary zip - into your  .claude/skills  folder).
   2. Start a new session in an empty folder and say:   make a blocky story video
   3. The first time, Claude creates a "studio" folder and sets everything up. Let it finish; it takes a few minutes.
-  4. Optional: copy the files from  extra-sounds  into the studio's  sfx  folder, so rain, fire and crowd sounds are
-     there from the start. Otherwise Claude will offer to download them when a story needs them.
+  4. See extra-sounds/INDEX.md for scripts/sounds.py prepare. It stages selected WAVs without replacing the
+     template's sound credits. Keep the original Pixabay MP3s in private storage.
 
 
 HOW A VIDEO IS MADE
@@ -55,4 +62,4 @@ GOOD TO KNOW
     reference video of your own, Claude will ask for it; without one the review still works from the built-in numbers.
   - Each studio keeps its own "lessons" file, so the videos improve from one to the next.
   - The 18 short sounds inside the skill (pops, whooshes, risers ...) come from the original author's own sound pack.
-    The 10 sounds in  extra-sounds  are public domain (CC0); see  extra-sounds/credits.json  for where each came from.
+    extra-sounds/credits.json distinguishes the 10 Freesound CC0 recordings from the Pixabay Content License files.

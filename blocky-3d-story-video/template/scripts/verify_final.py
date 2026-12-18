@@ -38,7 +38,7 @@ loud = np.nonzero(20 * np.log10(rms) > -50)[0]; end = (loud[-1] + 1) * win / 160
 print(f"audio: {len(a) / 16000:.2f} s; last sound at {end:.2f} s (speech ends {words['speech_end']:.2f} s); silent hold {n / fps - end:.2f} s; level in the last 0.1 s of sound {20 * np.log10(rms[loud[-1] - 9:loud[-1] + 1].mean()):.1f} dBFS")
 try:
     from faster_whisper import WhisperModel
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language="en")
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language=os.getenv("STORY_LANGUAGE", "en"))
     heard = [w for s in segs for w in s.words]
     if len(heard) == len(fin["captions"]):
         d = [c["f"] / fps - w.start for c, w in zip(fin["captions"], heard)]

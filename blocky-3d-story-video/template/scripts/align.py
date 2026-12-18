@@ -2,14 +2,14 @@
 usage: python align.py <narration.wav> <script.txt> <words.json>
 Output: [{"w": <word as written in the script>, "t": start seconds, "end": seconds}], one entry per script word.
 Whisper's words are matched to the script's words; script words it missed get interpolated times and are reported."""
-import sys, json, re, subprocess, difflib
+import sys, os, json, re, subprocess, difflib
 import numpy as np, imageio_ffmpeg
 from faster_whisper import WhisperModel
 
 wav, script_path, out = sys.argv[1:4]
 raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
 audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(audio, word_timestamps=True, vad_filter=False, language="en")
+segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(audio, word_timestamps=True, vad_filter=False, language=os.getenv("STORY_LANGUAGE", "en"))
 heard = [w for s in segs for w in s.words]
 norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'"))
 script = [w for w in open(script_path, encoding="utf-8").read().split() if norm(w)]

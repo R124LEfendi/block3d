@@ -18,3 +18,8 @@ coverage/
 /youtube-*.txt
 /project.json
 /scene.json
+
+# Legacy local imports and working copies. Raw source assets live in a private submodule.
+/extra-sounds/pixabay/
+/blocky-studio/
+/assets/inbox/
