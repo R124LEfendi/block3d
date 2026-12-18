@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local projects, exported media and temporary captures
+/src/projects/*.local.ts
+/.aistudio/
+/portrait/
+/frames/
+/frames-proyek/
+/*.mp4
+/*.webm
+/youtube-*.txt
+/project.json
+/scene.json
