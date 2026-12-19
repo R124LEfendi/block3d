@@ -41,6 +41,18 @@ export const shotSpec = z.object({
   setParams: z.record(z.unknown()).optional(),
   look: z.string(),
   actors: z.array(actorSpec),
+  models: z.array(z.object({
+    id: z.string().regex(/^[A-Za-z0-9_-]+$/),
+    tilt: z.array(z.object({f:z.number(),v:z.number(),ease:z.string().optional()}).strict()).min(1).optional(),
+    wearer: z.string().optional(), height: z.number().positive(), pos: v3, yaw: z.number().optional(),
+    path: z.array(z.object({ f: z.number(), pos: v3, ease: z.string().optional() }).strict()).min(2).optional(),
+    clip: z.string().optional(), speed: z.number().positive().optional(), offset: z.number().optional(),
+    shadow: z.number().positive().optional(),
+    hinge: z.object({
+      nodes: z.array(z.string()).min(1),
+      keys: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).min(1),
+    }).strict().optional(),
+  }).strict()).optional(),
   camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),

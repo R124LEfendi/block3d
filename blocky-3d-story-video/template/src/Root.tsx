@@ -12,6 +12,7 @@ const SAMPLE = {
 const SHEETS: [string, string, number, number, number][] = [
   // id, program, frames, width, height
   ["CastSheet", "sheet.cast", 30, 1280, 720],
+  ["HairSheet", "sheet.hair", 1, 1950, 2040],
   ["FaceSheet", "sheet.faces", 1, 1280, 960],
   ["ClipSheet", "sheet.clips", 40, 1280, 720],
 ];

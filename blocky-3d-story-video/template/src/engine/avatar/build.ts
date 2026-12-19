@@ -30,10 +30,11 @@ const d2r = Math.PI / 180;
 export class Avatar {
   readonly root = new THREE.Group(); // place and yaw this
   private lean = new THREE.Group(); // torsoPitch + rootY
-  private head = new THREE.Group();
+  readonly head = new THREE.Group();
   private shoulder: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat: THREE.MeshStandardMaterial;
+  private tips?: number[];
   private expression = "";
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
@@ -68,7 +69,9 @@ export class Avatar {
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.7 });
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
-    this.head.add(buildHair(def.hair.style, def.hair.color));
+    const hair = buildHair(def.hair.style, def.hair.color);
+    this.tips = (hair.getObjectByName("hairTips") as THREE.Mesh | undefined)?.morphTargetInfluences;
+    this.head.add(hair);
     this.lean.add(this.head);
     this.setExpression(expression);
   }
@@ -97,12 +100,18 @@ export class Avatar {
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
     }
+    if (this.tips) {
+      this.tips[0] = v("hairLift");
+      this.tips[1] = v("hairSway");
+    }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.lean.rotation.x = v("torsoPitch") * d2r;
     this.lean.position.y = v("rootY");
   }
 
   /** attachment point at the end of an arm (for held props and hand VFX) */
+  footAnchor(side: "L" | "R") { return this.hip[side]; }
+
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();
     a.position.set((s === "L" ? 1 : -1) * 0.5, -2, 0);

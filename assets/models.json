@@ -1,4 +1,20 @@
 {
+  "eiacreations-fried-5529": {
+    "file": "models/eiacreations-fried-5529.glb",
+    "page": null,
+    "triangles": 764,
+    "meshes": 2,
+    "animations": [],
+    "sha256": "d3c869f5f2dcfe98baa8d95701a29010707594e04cd9ac0209e68dbe5c0ea7f9"
+  },
+  "febrianes86-football-5197": {
+    "file": "models/febrianes86-football-5197.glb",
+    "page": null,
+    "triangles": 1462,
+    "meshes": 3,
+    "animations": [],
+    "sha256": "a34a15629d80a87cfad338da2f9d991a2cbe47718c3e969a25f9772cdf89cfe6"
+  },
   "gal-b-archery-target-5202": {
     "file": "models/gal-b-archery-target-5202.glb",
     "page": null,
@@ -15,6 +31,14 @@
     "animations": [],
     "sha256": "0584ebe2bed2da186f2f0884e253ab58135de65fc49247ffc4e2cf181003cfaf"
   },
+  "gal-b-slippers-3604": {
+    "file": "models/gal-b-slippers-3604.glb",
+    "page": null,
+    "triangles": 394,
+    "meshes": 2,
+    "animations": [],
+    "sha256": "411633414feb75b84fe82493fe9a41d17fb3443c0bb65e74fd8b82a820ee14ad"
+  },
   "gal-b-taco-stand-6638": {
     "file": "models/gal-b-taco-stand-6638.glb",
     "page": "https://pixabay.com/3d-models/taco-stand-mexican-food-6638/",
@@ -22,6 +46,14 @@
     "meshes": 73,
     "animations": [],
     "sha256": "04849c44e8cdb0eeaa557ec85ea2ff05f19645e5d2f0780b0c68759e07ddbf00"
+  },
+  "gerobak-bakso": {
+    "file": "models/gerobak-bakso.glb",
+    "page": null,
+    "triangles": 29924,
+    "meshes": 85,
+    "animations": [],
+    "sha256": "c68af96e267e459ea2ba80e30981c433c18b7982f17737b51d5468b8ce4bc6ec"
   },
   "jaykthesnayk-chicken-6650": {
     "file": "models/jaykthesnayk-chicken-6650.glb",
@@ -46,6 +78,22 @@
     "meshes": 24,
     "animations": [],
     "sha256": "d9b8ff1df4b701a1fe207b70a3bc4318e0a9c2a08f886b03cbbea1b01a149e82"
+  },
+  "metallic-fence": {
+    "file": "models/metallic-fence.glb",
+    "page": null,
+    "triangles": 312,
+    "meshes": 6,
+    "animations": [],
+    "sha256": "01a506cb60089dce6c4ff5d1e21f601affbea981d325abf4794f5d830f29dc1c"
+  },
+  "mish7913-wagon-1584": {
+    "file": "models/mish7913-wagon-1584.glb",
+    "page": null,
+    "triangles": 542,
+    "meshes": 4,
+    "animations": [],
+    "sha256": "ba0a38d68afbac5cd31245e0dd17b5a14364839284ace22081bbb7c8d6a6e791"
   },
   "motasim-aziz-iyi-ladder-4046": {
     "file": "models/motasim-aziz-iyi-ladder-4046.glb",
@@ -79,6 +127,14 @@
     "animations": [],
     "sha256": "226227444dece6befb30b24edd98e6cf7eab7b14725985990658ad0032819234"
   },
+  "pixellabs-gothic-thorn-carriage-2555": {
+    "file": "models/pixellabs-gothic-thorn-carriage-2555.glb",
+    "page": null,
+    "triangles": 493994,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "ef34b3d15511ccf4b2069d4954dd5344bb17e8d8a11b29a36964379da3b8151b"
+  },
   "pixellabs-jute-bags-5031": {
     "file": "models/pixellabs-jute-bags-5031.glb",
     "page": null,
@@ -94,6 +150,14 @@
     "meshes": 1,
     "animations": [],
     "sha256": "8980d89dc29e7fdf8e44726be9f4aa94715c1e96db87e3118ed3012bbb3230ea"
+  },
+  "plaggy_cc0-hamburger-530": {
+    "file": "models/plaggy_cc0-hamburger-530.glb",
+    "page": null,
+    "triangles": 2256,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "270c6013ec4e0d7792a20b7c483779ae702df5317e08feb151b296bc74007532"
   },
   "quaternius_cc0-cart-801": {
     "file": "models/quaternius_cc0-cart-801.glb",
@@ -146,5 +210,13 @@
     "meshes": 3,
     "animations": [],
     "sha256": "afabaa297f20b9b351e394ec2c0f60473723004a9853af2fca2d3cd01fd897b0"
+  },
+  "thehalaldesign-satay-5436": {
+    "file": "models/thehalaldesign-satay-5436.glb",
+    "page": null,
+    "triangles": 453852,
+    "meshes": 44,
+    "animations": [],
+    "sha256": "9a65a367008888adbea0a4f78a3c8cd0ebcd41172596e641d9897df78e76cde1"
   }
 }

@@ -10,7 +10,7 @@ export type LookPreset = {
   lights: {
     hemi: { sky: string; ground: string; intensity: number };
     /** direction the key light comes FROM */
-    key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean };
+    key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean; mapSize?: number };
   };
   post: PostParams;
 };
@@ -49,7 +49,7 @@ export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THRE
   key.target.position.copy(focus);
   if (l.key.shadow !== false) {
     key.castShadow = true;
-    key.shadow.mapSize.set(4096, 4096);
+    const size = l.key.mapSize ?? 4096; key.shadow.mapSize.set(size, size);
     Object.assign(key.shadow.camera, { left: -shadowExtent, right: shadowExtent, top: shadowExtent, bottom: -shadowExtent, near: 1, far: shadowExtent * 6 });
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = shadowExtent * 0.002;

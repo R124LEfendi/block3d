@@ -20,7 +20,7 @@ At the start of every session in the studio, read `lab/lessons.md`. It overrides
 When the parent directory contains [PRODUKSI.md](../PRODUKSI.md), follow its project checklist and [asset plan](../UPGRADE.md) alongside these stages. Work in a separate studio copy. Keep the Vite preview and Remotion project formats separate.
 - For the two YouTube editions use [the channel presets](../channels/README.md) and `scripts/init-episode.py` from the repository root instead of copying the example in stage 2. Keep separate casts, word timings, captions and mixes.
 - Set `STORY_LANGUAGE=id` for Indonesian alignment and audio QA. The default is English. The sample script checker uses English phrasing, so document language-specific exceptions and check Indonesian storytelling and pacing by hand.
-- For a studio in `blocky-studio/`, consult the [recording catalogue](../extra-sounds/INDEX.md). From the studio, run `python3 ../scripts/sounds.py prepare projects/<name>` before each build, then `python3 ../scripts/check-story.py projects/<name>` after the build. Review the flagged shots and the frame numbers in `review-frames.tsv`. Use `review.generated.json` for motion tests before the mix exists.
+- For a studio in `blocky-studio/`, consult the [recording catalogue](../extra-sounds/INDEX.md). From the studio, run `python3 ../scripts/prepare-models.py projects/<name>` and `python3 ../scripts/sounds.py prepare projects/<name>` before each build, then `python3 ../scripts/check-story.py projects/<name>` after the build. Review the flagged shots and the frame numbers in `review-frames.tsv`. Use `review.generated.json` for motion tests before the mix exists.
 - After mixing, repeat the check with `--mix`. Review the recording credits against the finished mix before release.
 
 ## The pipeline
@@ -58,11 +58,18 @@ Report the result in plain words: pace against the 188 words per minute target, 
 ### 4. Characters ✋
 Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`), then render the sheets:
 ```
+npx tsx scripts/test-hair.ts
+npx tsx scripts/sheet-props.ts projects/<name> sheet.hair
+npx remotion still src/index.ts HairSheet out/<name>_hair.png --props=projects/<name>/sheet.json --gl=angle
 npx tsx scripts/sheet-props.ts projects/<name> sheet.cast
 npx remotion still src/index.ts CastSheet out/<name>_cast.png --props=projects/<name>/sheet.json --gl=angle
 npx tsx scripts/sheet-props.ts projects/<name> sheet.faces
 npx remotion still src/index.ts FaceSheet out/<name>_faces.png --props=projects/<name>/sheet.json --gl=angle
 ```
+**Stop before approval if any crown fails.** Open HairSheet at full size. Read every column in cast.json order, including extras. Check front, elevated side, back and overhead for bare centres, rings of skin or a halo of separate spikes. Split large casts into groups of up to five for close inspection. Record each ID, style, result and image path in status.md. Only use `bald` for an explicitly intended bald character. Legacy `tufts` resolves to `spikyTop`. Use `spikyTop` directly in new casts.
+
+Both sheet-props and build-video run the crown check automatically. Fix failures in the permanent hair base. Never skip the check or cover a hole with moving tips. After a change repeat the sheets and affected storyboard and motion tests, including head turns. Show the revised visuals for approval before the master.
+
 The cast sheet shows about five characters in a row; with more, write two `sheet.json` files (main cast, supporting cast) and render two sheets, or the back row is hidden. Before showing them, compare them with the target's characters using the checklist in `references/qa-and-learning.md` (section 1) and fix what fails: in particular, no character may wear the target hero's outfit (red jacket, white sleeves, brown trousers), and no two characters may share a colour once the warm night light is on them (yellow turns orange). Show the user the sheets with one line per character.
 
 Also list what the script needs that the engine does not have (a prop, an effect, a set). Small things are data: the `props` effect makes boxes and cylinders, and `cloud` makes a personal rain cloud (`references/catalogue.md`). Anything bigger is engine work (`references/extending.md`): say so before the storyboard, not after.
@@ -114,6 +121,8 @@ Run the command when the user says so. Use relative paths and always `--gl=angle
 ### 8. Quality review
 Follow `references/qa-and-learning.md` (section 3): timing check, measured score against the target profile, then a visual review with fresh eyes (a sub-agent if you can start one), then `qa_score.py log`. Report to the user: the final score, the previous videos' scores, the weakest categories with their numbers, and the frames you looked at. If the log prints **GOAL REACHED** (85 or more), say so first: the user asked to be reminded so the self-improving loop can be switched off.
 
+For Block3D episodes, follow the multilingual delivery section in PRODUKSI.md. At script approval plan Pubed dubs in Indonesian and Hindi. At stage 6 align both audio-only mixes to the English master. Obtain explicit permission before external synthesis. Keep Rocky as a separate Indonesian story. At stage 8 write localized titles and hashtags in release.json and run scripts/check-delivery.py on each project and master before handoff.
+
 ### 9. Learn
 While `lab/config.json` has `"self_improve": true`: write `lab/reports/<name>.md`, update `lab/lessons.md`, and build wrong defaults into the studio's engine as described in `references/qa-and-learning.md`. Tell the user what will be done differently next time.
 
@@ -125,7 +134,7 @@ While `lab/config.json` has `"self_improve": true`: write `lab/reports/<name>.md
 - Every claim you make to the user about quality comes from a file you rendered and looked at, or a number a script printed. If a check was skipped, say so.
 
 ## What this skill cannot do
-- 9 sets and 8 lighting looks exist (`references/catalogue.md`); a story has to be staged in those or the engine extended (`references/extending.md`).
+- 10 sets and 8 lighting looks exist (`references/catalogue.md`); a story has to be staged in those or the engine extended (`references/extending.md`).
 - Three looks are calibrated against the target; the others may need per-shot `lookOverrides`.
 - The user supplies the narration. The mixer synthesises a hit and a whoosh and reads other effects from local WAV files.
 - The score measures style statistics plus a visual review. It is evidence, not proof of likeness.

@@ -18,10 +18,12 @@ Keys are lowercase names you choose; shots refer to them.
 
 | Part | Options |
 |---|---|
-| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `tufts`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
+| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `curtain`, `wavyFringe`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
 | `torso.kind` | `plain` {color} · `stripes` {color, color2, bands} · `plaid` {color, color2} · `varsity` {color, strip, trim}: an open jacket over a shirt, `strip` is the shirt colour · `coat` {color, trim}: a buttoned, belted coat with collar and pockets, `trim` = buttons and buckle |
 | `sleeves` | `color`; `length` 0 to 1 (0.4 = short sleeves, rest is skin); `cuff` = a striped cuff colour. Omit for sleeves matching the torso |
 | `legs` | `color`; `length` below 1 = shorts; `shoes` |
+
+Hair silhouettes follow curved guides in `src/engine/avatar/hairGuides.ts`. Choose `sidePart` for a short side sweep, `bob` for a rounded jaw-length cut, `long` for waves over the shoulders, `ponytail` for a high tie or `bun` for a wrapped knot. Check the rear view and hair clearance over the torso in motion. Keep the permanent crown under the moving locks.
 
 Design notes: avatars are flat-coloured and matte, with no hands, neck, elbows or knees. Identity comes from outfit colour and hair shape, because the faces are too simple to tell people apart. Give the main character a colour nobody else wears, and check it against both the day and night looks (warm night light turns yellow to orange).
 

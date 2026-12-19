@@ -65,3 +65,33 @@ programs.add("sheet.clips", (e, props) => {
   });
   return (frame) => avatars.forEach(({ a, clip }) => a.setPose(evalClip(clip, frame)));
 });
+
+// Columns follow cast.json order. Use the real avatar head, including its face and headwear.
+programs.add("sheet.hair", (e, props) => {
+  dayRig(e.scene, 30);
+  // No floor behind the lowest row. Leave room below the chin for long hair.
+  e.scene.children.filter(o => o instanceof THREE.Mesh).forEach(o => e.scene.remove(o));
+  e.scene.background = new THREE.Color("#cfdfeb");
+  const cast = Object.values(castOf(props));
+  const span = Math.max(13.6, cast.length * 2.6 * e.height / e.width);
+  const distance = span / (2 * Math.tan(Math.PI / 90));
+  e.camera.fov = 4;
+  e.camera.far = distance + 100;
+  e.camera.updateProjectionMatrix();
+  e.camera.position.set(0, 8, distance);
+  e.camera.lookAt(0, 8, 0);
+  cast.forEach((def, i) => {
+    for (let row = 0; row < 4; row++) {
+      const { head } = new Avatar(def, "neutralTalk");
+      const pivot = new THREE.Group();
+      pivot.position.set((i - (cast.length - 1) / 2) * 2.6, 8 + (1.5 - row) * 3.4 + (row === 3 ? 0 : .34), 0);
+      head.position.set(0, -.6, 0);
+      pivot.add(head);
+      if (row === 1) pivot.rotation.set(.28, 1.1, 0);
+      if (row === 2) pivot.rotation.y = Math.PI;
+      if (row === 3) pivot.rotation.x = Math.PI / 2;
+      e.scene.add(pivot);
+    }
+  });
+  return () => {};
+});

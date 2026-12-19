@@ -9,7 +9,10 @@ labels = json.load(open(os.path.join(proj, "board_labels.json"), encoding="utf-8
 files = sorted(glob.glob(os.path.join(frames_dir, "*.jpeg")) + glob.glob(os.path.join(frames_dir, "*.jpg")) + glob.glob(os.path.join(frames_dir, "*.png")))
 if len(files) != len(labels):
     sys.exit(f"{len(files)} frames in {frames_dir} but {len(labels)} shots in the storyboard: render storyboard.json again")
-TW, TH, BAR = 300, 400, 64
+if not files:
+    sys.exit("The storyboard has no frames")
+height, width = cv2.imread(files[0]).shape[:2]
+TW, TH, BAR = round(480 * width / height), 480, 64
 tiles = []
 for f, L in zip(files, labels):
     im = cv2.resize(cv2.imread(f), (TW, TH), interpolation=cv2.INTER_AREA)

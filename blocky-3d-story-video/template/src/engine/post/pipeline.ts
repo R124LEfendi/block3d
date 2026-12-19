@@ -74,7 +74,7 @@ export function applyToneMapping(gl: THREE.WebGLRenderer, post: PostParams): voi
   gl.toneMapping = TONE[post.toneMapping] ?? THREE.NoToneMapping;
   gl.toneMappingExposure = post.exposure;
   gl.shadowMap.enabled = true;
-  gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  gl.shadowMap.type = THREE.PCFShadowMap;
 }
 
 /**

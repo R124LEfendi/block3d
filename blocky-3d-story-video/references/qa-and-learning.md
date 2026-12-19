@@ -26,10 +26,11 @@ measured score, and you say plainly that the visual comparisons were made from m
 ## The three comparison points
 
 ### 1. Character sheet (before approval)
-Render `CastSheet` and `FaceSheet`, then look at them next to `lab/target/target_sheet.jpg`. Check:
+Render `HairSheet`, `CastSheet` and `FaceSheet`, then look at them next to `lab/target/target_sheet.jpg`. Check:
 - flat single-colour clothing with printed details only; no gradients, no realistic fabric;
 - each main character has one strong colour that separates them from the others and from the sets they appear in;
-- hair is a simple solid shape; skin tones are plain;
+- every head has continuous coverage across the crown and curved rim, including extras and hats. Inspect each HairSheet column from front, raised side, back and top. Reject exposed scalp, detached spikes or a circular bald patch. Keep skin tones plain.
+- `npx tsx scripts/test-hair.ts` checks all presets and must reject the shallow H05 dome and an open ring. Geometry samples cannot judge the silhouette or lighting. Inspect the affected shots under their actual light and motion.
 - the palette sits in the same family as the target's characters (saturated primaries and off-whites against a
   duller world), and the hero's colour survives the night look (render one still under `NIGHT_EMBER` if unsure).
 Proportions and face style are fixed by the engine and always match.

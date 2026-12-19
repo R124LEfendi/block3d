@@ -78,3 +78,9 @@ Earlier:
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
+
+### Ubun-ubun pemeran pendukung
+H05 lama menutup pusat tetapi kulit muncul melingkar di tepi lengkung kepala. Gunakan `spikyTop` untuk jambul berlapis. Periksa HairSheet dari depan, serong dan atas untuk tiap pemeran. Periksa juga saat kepala bergerak di adegan. Lapisan dasar harus menutupi kepala tanpa mengandalkan ujung rambut bergerak. Uji `npx tsx scripts/test-hair.ts` setelah mengubah kepala, rambut atau topi.
+
+### Bentuk dan gerak rambut
+Pakai helai melengkung untuk sidePart, bob, long, ponytail dan bun. Lihat HairSheet dari depan, serong, belakang dan atas. Saat menilai long dan ponytail, cek juga putaran CastSheet bertubuh lengkap untuk melihat jarak rambut dari bahu. Jangan mengganti helai dengan balok saat mengoptimalkan render.

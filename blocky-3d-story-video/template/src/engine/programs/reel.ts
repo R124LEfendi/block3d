@@ -1,6 +1,7 @@
 // The reel program: renders a list of shots (shots.json) back to back. Each shot gets its own stage (scene, camera,
 // post chain), built the first time one of its frames is requested. Everything is a pure function of the frame.
 import * as THREE from "three";
+import { placeModel } from "../models";
 import cast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
@@ -32,6 +33,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+
   const actors = spec.actors.map((a) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
@@ -75,6 +77,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     };
     return { av, a, at, blob, path };
   });
+  const models = spec.models?.map(m => placeModel(scene, m, actors.find(x=>x.a.character===m.wearer)?.av));
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
     const built = vfx.get(v.type)(v as Record<string, any>, seed + k * 101);
@@ -88,6 +91,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
+    models?.forEach(update => update(local));
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
@@ -103,6 +107,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       if (word && k - word[0] < 3) pose.headPitch = (pose.headPitch ?? 0) + 4;   // a small nod on each word
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
+      // Keep the lowest corner of a swinging block leg on the walking plane.
+      if (path && a.clips?.some(c => c.clip === "walk" && local >= c.at)) {
+        const angle = THREE.MathUtils.degToRad(pose["L.hipPitch"] ?? 0);
+        pose.rootY = (pose.rootY ?? 0) + 2 * Math.cos(angle) + 0.5 * Math.abs(Math.sin(angle)) - 2;
+      }
       av.setPose(pose);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });

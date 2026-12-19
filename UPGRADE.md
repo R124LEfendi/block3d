@@ -29,8 +29,8 @@ Gunakan [panduan dua channel](channels/README.md) dan [pustaka privat](assets/RE
 
 | Tersedia | Batas yang penting |
 |---|---|
-| [Skill Remotion](blocky-3d-story-video/SKILL.md) dengan 9 set, 8 pencahayaan, aktor jamak, kedip, tatapan, mulut per kata, lintasan, kerumunan, hujan dan asap | `look` satu arah per aktor per shot. Mulut mengikuti rentang kata, belum menyamai tiap fonem. Properti di tangan yang terdaftar hanya `spear` |
-| [Studio Vite](STUDIO.md) untuk eksplorasi cepat, gerak napas, pakaian, cuaca dan kamera | `StoryShot.actor` tunggal dan subtitle per baris. Proyek ini punya format sendiri. Kedua engine belum memiliki pemuat GLB yang siap dipakai |
+| [Skill Remotion](blocky-3d-story-video/SKILL.md) dengan 10 set, 8 pencahayaan, aktor jamak, kedip, tatapan, mulut per kata, lintasan, kerumunan, hujan dan asap | `look` satu arah per aktor per shot. Mulut mengikuti rentang kata, belum menyamai tiap fonem. Properti di tangan yang terdaftar hanya `spear` |
+| [Studio Vite](STUDIO.md) untuk eksplorasi cepat, gerak napas, pakaian, cuaca dan kamera | `StoryShot.actor` tunggal dan subtitle per baris. Proyek ini punya format sendiri. Pemuat GLB tersedia di [Remotion](assets/README.md). Vite belum mendukungnya |
 | [97 rekaman beserta kredit](extra-sounds/INDEX.md) dan 18 WAV bawaan template | Dua BGM termasuk di dalam 97. Paket 18 WAV punya keterangan asal dari pemilik template. Pastikan izin pemakaian untuk produksi ini. Belum ada penilaian dengar tiap file |
 | Profil target dan [pelajaran produksi](blocky-3d-story-video/template/lab/lessons.md) | Angka historis milik contoh skill. Belum ada skor video baru, naskah terpilih, VO final atau gambar target pribadi |
 
@@ -45,7 +45,7 @@ Urutkan per episode. Kerjakan kebutuhan tahap berikutnya saat materi dasarnya su
 | P0 · set | Tata depan, tengah dan belakang. Buat sendiri dengan geometri Three.js, misalnya bingkai pintu, kunci berwarna, genangan, uap atau jejak yang menunjukkan aktivitas sebelumnya | Frame awal dan akhir menjaga siluet, bayangan kontak dan arah cahaya. Latar tetap terbaca tanpa merebut fokus |
 | P0 · kamera dan suara | Resep pengenalan tempat, dekat, lewat bahu dan mengikuti langkah. Sinkronkan ambience, potongan foley, aksen dan musik ke aksi | `beats.md`, `review-frames.tsv`, cuplikan gerak, mix dan draf kredit |
 | P1 · pemakaian ulang | Variasi gerak menoleh, mundur ragu, berhenti lalu melirik. Buat potongan tunggal dari rekaman langkah, kain, ketukan dan benda bila dibutuhkan | Katalog gerak dan suara dengan ID, durasi, asal bahan, contoh penggunaan serta tes berulang |
-| P1 · GLB | Hanya bila model terpilih membantu cerita, buat pemuat lokal, normalisasi skala, titik putar, material, bayangan dan waktu animasi | Seluruh mesh dan tekstur terangkut, hasil frame sama saat urutan render berubah. Ada pengganti geometris jika gagal |
+| P1 · GLB | Gunakan pemuat lokal untuk model terpilih. Periksa skala, titik putar, material, bayangan dan waktu animasi | Pintu 933 serta ayam 816 dan 817 sudah dirender. Frame 78–81 identik pada concurrency 1 dan 4. Ada pengganti geometris jika gagal |
 | P2 · setelah tayang | Buat dua pilihan pembuka dan gambar sampul dari frame asli, catat titik penonton keluar dan momen yang diulang bila datanya tersedia | Laporan membandingkan perubahan satu variabel dengan episode sejenis. Catat waktu dan biaya produksi juga |
 
 P0 menyiapkan pilot. P1 dikerjakan sesuai kebutuhan cerita. P2 membantu memilih eksperimen berikutnya. Tidak perlu mengumpulkan semua bahan opsional sebelum mulai.

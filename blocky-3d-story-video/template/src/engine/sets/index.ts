@@ -50,3 +50,10 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+
+import { coop } from "./coop";
+sets.add("coop", coop);
+
+import {kampung,pilotProps} from './pilot';
+sets.add("kampung",kampung);
+vfx.add("pilotProps",pilotProps);
