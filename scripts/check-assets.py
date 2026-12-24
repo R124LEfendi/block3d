@@ -18,5 +18,12 @@ for item in catalog.values():
     path = library / item["file"]
     if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
         sys.exit(f"Checksum berbeda untuk {path}")
-print(f"OK · {len(expected)} GLB", flush=True)
+sources = {library / item["source_file"]: item["source_sha256"]
+           for item in catalog.values() if "source_file" in item}
+if set((library / "sources").glob("*.obj")) != set(sources):
+    sys.exit("Isi folder sumber OBJ berbeda dari katalog")
+for path, checksum in sources.items():
+    if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+        sys.exit(f"Checksum berbeda untuk {path}")
+print(f"OK · {len(expected)} GLB dan {len(sources)} sumber OBJ", flush=True)
 sys.exit(subprocess.call([sys.executable, root / "scripts/sounds.py", "check"]))

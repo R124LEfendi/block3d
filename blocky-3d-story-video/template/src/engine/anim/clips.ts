@@ -94,3 +94,49 @@ clips.add('notice',{tracks:{headRoll:gesture(0,-9,-6,3),headYaw:gesture(-5,9,14,
 clips.add('offer',{tracks:{...both('shoulderPitch',gesture(35,52,60,56)),headPitch:gesture(0,14,9)}});
 clips.add('pointDown',{tracks:{'R.shoulderPitch':gesture(0,33,29,15),'R.shoulderRoll':gesture(0,32,30,25),headPitch:gesture(0,26,29,24)}});
 clips.add('tow',{tracks:{'R.shoulderPitch':gesture(-32,-32),torsoPitch:gesture(4,6,4)}});
+
+clips.add("catchAnkles", { tracks: {...both("shoulderPitch", [{ f: 0, v: 137 }]), ...both("shoulderRoll", [{ f: 0, v: -13 }])} });
+clips.add("pullPlug", { tracks: {"R.shoulderPitch":[{f:0,v:75},{f:10,v:75},{f:22,v:48,ease:"smooth"}]} });
+
+clips.add("plantAndCatch", {tracks: {
+  torsoPitch: [{f:0,v:9},{f:6,v:0}], headPitch:[{f:0,v:-9},{f:6,v:0}],
+  "L.hipPitch":[{f:0,v:55},{f:6,v:0}], "R.hipPitch":[{f:0,v:-55},{f:6,v:0}],
+  "R.shoulderPitch":[{f:0,v:45},{f:9,v:137}], "L.shoulderPitch":[{f:0,v:-45},{f:9,v:137}],
+  ...both("shoulderRoll",[{f:0,v:0},{f:9,v:-13}])
+}});
+
+clips.add('regret04',{tracks:{
+ headPitch:[{f:0,v:-6},{f:8,v:2},{f:22,v:22},{f:36,v:16}],
+ torsoPitch:[{f:0,v:0},{f:12,v:1},{f:26,v:10},{f:37,v:6}],
+ 'R.shoulderRoll':[{f:0,v:19},{f:19,v:5},{f:31,v:0}],
+ 'L.shoulderRoll':[{f:0,v:17},{f:18,v:5},{f:31,v:0}]
+}});
+clips.add('soften04',{tracks:{
+  headPitch:[{f:0,v:-6},{f:9,v:1},{f:24,v:10},{f:44,v:3},{f:69,v:7}],
+  headRoll:[{f:0,v:0},{f:17,v:-6},{f:44,v:-2}],
+  torsoPitch:[{f:0,v:0},{f:26,v:4},{f:42,v:2}],
+  ...both('shoulderRoll',[{f:0,v:18},{f:21,v:2}])
+}});
+clips.add('embrace04',{tracks:{
+ ...both('shoulderPitch',[{f:0,v:17},{f:9,v:75},{f:19,v:82},{f:38,v:77}]),
+ headPitch:[{f:0,v:0},{f:21,v:8}],torsoPitch:[{f:0,v:0},{f:18,v:5}]
+}});
+
+clips.add('cradle05',{tracks:{
+ 'L.shoulderPitch':[{f:0,v:60},{f:120,v:60}],
+ 'R.shoulderPitch':[{f:0,v:54},{f:120,v:54}],
+ headPitch:[{f:0,v:8},{f:38,v:22},{f:88,v:18},{f:119,v:10}],
+ headYaw:[{f:0,v:0},{f:35,v:14},{f:105,v:7}]
+}});
+clips.add('beam05',{tracks:{
+ 'R.shoulderPitch':[{f:0,v:37},{f:15,v:81},{f:25,v:77},{f:82,v:78}],
+ headYaw:[{f:0,v:-18},{f:14,v:4},{f:80,v:1}]
+}});
+clips.add('cover05',{tracks:{
+ coverMouth:[{f:0,v:1},{f:90,v:1}],
+ headPitch:[{f:0,v:2},{f:19,v:6},{f:59,v:1}]
+}});
+clips.add('holdLocker06',{tracks:{
+ 'R.shoulderPitch':[{f:0,v:75},{f:160,v:75}],
+ headYaw:[{f:0,v:-18},{f:38,v:-28}]
+}});

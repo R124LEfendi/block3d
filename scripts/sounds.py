@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 LIB = Path(__file__).resolve().parents[1] / "extra-sounds"
-SYNTH = {"hit", "whoosh"}
+SYNTH = {"hit", "whoosh", "switchTick", "floorFan", "stepTap"}
 
 
 def read(path):
@@ -25,15 +25,18 @@ def source(key, manifest, credits):
         raise ValueError(f"ID tidak valid: {key}")
     path = LIB / manifest[key]
     info = credits[key]
-    if not all(info.get(field) for field in ("title", "creator", "licence", "source", "page", "seconds")):
+    if not all(info.get(field) for field in ("title", "creator", "licence", "source", "seconds")):
         raise ValueError(f"{key}: kredit tidak lengkap")
+    pending = info["source"] == "pixabay" and info.get("verification") == "filename_only"
+    if not info.get("page") and not pending:
+        raise ValueError(f"{key}: halaman sumber belum tersedia")
     if info["source"] == "pixabay":
         number = info["source_id"]
         if (not info["original_file"].endswith(f"-{number}.mp3")
-                or not info["page"].endswith(f"-{number}/")):
+                or not number.isdigit() or (not pending and not info["page"].endswith(f"-{number}/"))):
             raise ValueError(f"{key}: ID Pixabay tidak cocok")
     if not path.is_file():
-        raise ValueError(f"{key}: {path} tidak ada. Sumber {info['page']}")
+        raise ValueError(f"{key}: {path} tidak ada. Sumber {info.get('page') or info.get('original_file')}")
     if digest(path) != info["sha256"]:
         raise ValueError(f"{key}: SHA-256 berbeda. Cek sumber sebelum memakai rekaman ini.")
     return path
@@ -84,6 +87,9 @@ def prepare(project, music, manifest, credits):
     local = read(sfx / "credits.json")
     # Top-level sfx contains caption words, never recording IDs.
     keys = {cue["type"] for shot in story["shots"] for cue in shot.get("sfx", [])} - SYNTH
+    selection = project / "music.txt"
+    if music is None and selection.is_file():
+        music = selection.read_text(encoding="utf-8").strip()
     if music:
         if credits.get(music, {}).get("kind") != "music":
             raise ValueError(f"ID musik tidak dikenal: {music}")
@@ -114,6 +120,8 @@ def prepare(project, music, manifest, credits):
                 raise ValueError(f"{key}: WAV atau kredit tidak tersedia")
             title = info["title"]
             link = f"[{title}]({info['page']})" if info.get("page") else title
+            if info.get("verification") == "filename_only":
+                link += f" (Pixabay {info['source_id']}, berdasarkan nama file)"
             by = info["creator"]
             if by == "supplied by the user":
                 by = "paket bawaan (cek pemilik dan izin)"

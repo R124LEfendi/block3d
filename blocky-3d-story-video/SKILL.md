@@ -1,6 +1,6 @@
 ---
 name: blocky-3d-story-video
-description: Full production pipeline for narrated, captioned story shorts with blocky toy avatars in a lit 3D world, rendered entirely in code (Three.js + Remotion, no AI image or video generators). Runs in approved stages - titles, script, voice-over, character sheets, beat table and storyboard, render, then a quality review scored against the target video, with lessons carried into the next video. Use this whenever the user wants title ideas, a script, character sheets, a storyboard or a finished MP4 for a blocky-avatar or Roblox-style story video, says "make a video", "next video", "new titles" in this studio, uploads a voice-over for one, or asks for a quality check or score of a rendered video, even if they don't name the style.
+description: Full production pipeline for silent slapstick and narrated, captioned story shorts with blocky toy avatars in a lit 3D world, rendered entirely in code (Three.js + Remotion, no AI image or video generators). Runs in approved stages - titles, script, voice-over, character sheets, beat table and storyboard, render, then a quality review scored against the target video, with lessons carried into the next video. Use this whenever the user wants title ideas, a script, character sheets, a storyboard or a finished MP4 for a blocky-avatar or Roblox-style story video, says "make a video", "next video", "new titles" in this studio, uploads a voice-over for one, or asks for a quality check or score of a rendered video, even if they don't name the style.
 ---
 
 # Blocky 3D story video — production pipeline
@@ -17,6 +17,9 @@ One persistent working folder holds the engine, every video's project and the le
 At the start of every session in the studio, read `lab/lessons.md`. It overrides the defaults in this skill where they differ.
 
 ## Block3D repository
+For every new story on either channel, including adaptations, choose story.format before title approval. Follow PRODUKSI.md. Narrated drama (`drama`, default) requires both narration and master strictly over 100 seconds (3001+ frames at 30 fps). Deepen the conflict if short. Silent `slapstick` lasts 20–30 seconds inclusive (600–900 frames total). Validate at build and delivery.
+For slapstick these instructions override all speech steps below. Stage 2 approves a timed action script. Stage 3 approves a timing and sound test. Skip text checker, dialogue, VO, word alignment, speech captions and dubs. Use durationFrames, absolute startFrame per shot from zero and local at for clips and SFX. Mix using - and story.json in place of voice and word files. Check the gag with audio muted and then check impact sounds. Keep all review gates and localized titles.
+ Show one impossible physical rule and let the underestimated hero solve the crisis using the very limitation others dismissed. Rocky everyday stories need interpersonal drama, age-appropriate affection or a striking visual idea. Comedy is silent slapstick with expressive faces, timed foley and brief emotion effects such as rain for sadness or background flames for anger. For silent episodes review action timing and SFX instead of voice, and keep localized metadata without redundant dubs. Preserve approval gates.
 When the parent directory contains [PRODUKSI.md](../PRODUKSI.md), follow its project checklist and [asset plan](../UPGRADE.md) alongside these stages. Work in a separate studio copy. Keep the Vite preview and Remotion project formats separate.
 - For the two YouTube editions use [the channel presets](../channels/README.md) and `scripts/init-episode.py` from the repository root instead of copying the example in stage 2. Keep separate casts, word timings, captions and mixes.
 - Set `STORY_LANGUAGE=id` for Indonesian alignment and audio QA. The default is English. The sample script checker uses English phrasing, so document language-specific exceptions and check Indonesian storytelling and pacing by hand.
@@ -38,13 +41,21 @@ Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.**
 | 8 | Quality review | score and report | — |
 | 9 | Learn | lessons for the next video | — |
 
+For horror and mystery on either channel, open directly on an anomaly. Omit bullying, ridicule and compulsory antagonist karma. Replace the teasing beat with a clue or failed hypothesis. Resolve the central puzzle through the hero’s observations. An optional secondary sound or anomaly may leave a new question open. This overrides the standard callback joke and full-closure pattern in the style references. Preserve the narrated drama duration.
+
 ### 1. Titles ✋
 Read `references/title-script-style.md` (the analysis of the user's 10 sample videos) and `references/titles-and-scripts.md`. Offer 10 numbered titles in the measured title shapes, each with its one-line world, the narrator's trait and the sets it would use. None may reuse a sample's world, power or names. Wait for the choice.
 
 ### 2. Script ✋
 Create the project by copying `projects/example/`. Plan the 12 story parts and every plant and pay-off, then write the script to the sample length (world story 370 to 435 words, about 2 minutes, unless the user asks for another length) into `projects/<name>/script.txt`. Run `.venv/Scripts/python scripts/script_check.py projects/<name>/script.txt` and fix every `CHECK` line: it compares the draft with the samples' numbers and structure and fails on any five-word run copied from them. Show the script, the checker's table and one line on what makes the story new.
 
+For Block3D episode 4 onward, use owner-exported CapCut narration for new narrated masters. Provide clean text, receive the isolated track in audio/capcut/, convert to audio/narration.wav, align in the channel language and check timing before staging. Preserve the uploaded episode 3. Re-align after edits. Follow PRODUKSI.md for intentional travelReason exceptions and test-travel.py.
+
+For episode 4 onward, include a supporting cast plan at script approval. For populated dramas aim for 5–7 distinct on-screen people besides the hero across the video, including any rival. Give 2–3 a role in the outcome and the others recognizable everyday activities. In silent slapstick use 1–2 witnesses only if they strengthen the gag. Record intentional solitude or smaller casts in status.md. For each location list ID, activity, trigger, response and return shot. No extra narration required.
+
 ### 3. Voice-over ✋
+For narrated stories, test shorter pauses during action and preserve reaction time for jokes and emotional beats. Follow PRODUKSI.md for starting values. Keep each channel’s delivery. Trim silence only, preserve originals, update word timings, recheck duration and voice quality, and offer a same-scene animatic if needed before voice approval.
+
 Ask the user to record the approved script and give you the file. Save it as `projects/<name>/audio/narration.wav`, then:
 ```
 .venv/Scripts/python scripts/align.py projects/<name>/audio/narration.wav projects/<name>/script.txt projects/<name>/words.json
@@ -56,6 +67,7 @@ Report the result in plain words: pace against the 188 words per minute target, 
 - **If the user asks for a voice description** to design a similar voice in a text-to-speech service, read `references/voice.md`. Do not generate the voice yourself unless asked; it costs the user credits.
 
 ### 4. Characters ✋
+Match the plan to stable cast IDs. Vary silhouettes, clothing and posture. Include individual extras in hair and cast reviews. Use procedural crowds for distant scale only. Inspect them in the scene and exclude them from the individual count.
 Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`), then render the sheets:
 ```
 npx tsx scripts/test-hair.ts
@@ -75,8 +87,16 @@ The cast sheet shows about five characters in a row; with more, write two `sheet
 Also list what the script needs that the engine does not have (a prop, an effect, a set). Small things are data: the `props` effect makes boxes and cylinders, and `cloud` makes a personal rain cloud (`references/catalogue.md`). Anything bigger is engine work (`references/extending.md`): say so before the storyboard, not after.
 
 ### 5. Beats and storyboard ✋
+Mulai episode 6 ikuti bagian “Mulai episode 6” di references/direction.md. Periksa denah, posisi pemeran, gerak kepala, dan perpindahan fokus kamera sebelum persetujuan storyboard.
+
+Untuk semua video baru Pubed dan Rocky, termasuk revisi lokasi, gunakan satu denah 3D tetap per lokasi. Bangun ruang yang tersambung dengan kedalaman nyata, sisi dan jalur masuk yang terlihat dari sudut lain. Pertahankan posisi pintu, furnitur dan pemeran antarshot kecuali ada perpindahan dalam cerita. Saat fokus berpindah ke subjek berdekatan dalam ruang dan waktu yang sama, utamakan satu shot kontinu. Geser posisi dan target kamera, mulai dan berhenti halus, lalu tahan agar aksi terbaca. Cut boleh untuk kejutan, ritme komedi, lompatan waktu atau pandangan terhalang. Catat alasannya di status.md. Sebelum menyetujui storyboard, periksa denah, dua sudut berbeda dan putar cuplikan perpindahan tanpa suara. Catat frame, paralaks, arah layar dan penghalang. Jika lokasi terasa datar atau tata letak berubah tanpa sebab, perbaiki sebelum render.
+In Block3D, read [direction and acting](references/direction.md) first. Use regret04 (head lowers, shoulders close), soften04 (restrained speech) or embrace04 (paired hug) where motivated. Time faces and gaze separately. Check contact and eye visibility in motion. Specify a visible trigger, gaze, action and hold per shot. Use camera.move and actor.reaction selectively. For revisions, submit synchronized before/after clips and a native-size still. Keep the previous master intact.
+For moving clue lights, follow “Petunjuk dalam cahaya bergerak” in references/direction.md. Test the light before storyboard approval and record whether the clue is readable without narration.
+
 Three rules the user set after watching the first video; they apply to every shot:
+- Keep actor.look within ±0.05 per axis. Use [0, 0] for centered pupils. Check both pupils in close-ups and shock reactions. Never use empty white or solid black eyes for shock.
 - **Faces are alive.** Nobody holds one frozen expression: the speaker's mouth follows the words (`talk`), everyone blinks (automatic), expressions change on the word that motivates them, eyes look at things (`look`), and crowds have faces with a `mood` that fits the beat.
+- For forward travel, omit yaw so the body follows the path. Reserve locked yaw for deliberate lateral motion. Check cadence in check-story.py and review a real-time clip with footsteps. Keep turns and braking separate from forward travel.
 - **Movement is real.** Anyone who walks or runs travels across the ground (`to` / `path`), what belongs to them travels with them (`follow` on the effect), and the camera moves with them. Street crowds walk (`walk`).
 - **No flat side-on staging with furniture between characters.** Use an over-the-shoulder shot, then a close-up, then a front two-shot with the table low in the frame.
 
@@ -94,7 +114,11 @@ For a story of more than about 30 shots, write the shots with a small generator 
 
 This gives the beat table (`projects/<name>/beats.md`), a storyboard sheet with one frame per shot, and colour and detail scores for it. Compare the sheet with the target as described in `references/qa-and-learning.md` (section 2). Fix `story.json` and repeat until you would approve it yourself. Then show the user the storyboard sheet, the beat table and the scores, and say what you changed after comparing.
 
+Show an ordinary activity before the disruption, stagger attention from near to far, then revisit a recognizable witness after the hero acts. Keep hands, faces, action and captions clear. Check continuity and reaction timing in a moving preview. Record shot IDs and frames in status.md. Resolve any cast count TINJAU by checking actual visibility and story needs.
+
 ### 6. Project file ✋
+For Block3D episode 3 onward, make action sounds clearly audible over narration in every language. Mixer defaults add +8 dB to one-shots and +4 dB to looped layers before limiting. Do not double these boosts in story.json. Use the same settings for dubs. Check a 6-10 second overlap on a phone and inspect AAC peaks. Record any unverified listening checks. See PRODUKSI.md stage 6.
+
 **Sound effects first.** The hit and whoosh alone are too few. Read `sfx/usage.md`: it lists every sound in the studio's library and where the user wants each one used. Two kinds work together:
 - **the user's pack** (pops, clicks, whooshes, risers, a transition, a shutter, ticking, loading, money): the punctuation of the edit. Use them through the whole video, following the user's own instructions in that file;
 - **story-world sounds** (rain, fire, thunder, crowds and whatever this story shows): if the library lacks one, list it in `projects/<name>/sfx_wanted.json` (start from `sfx/wanted_world.json`) and, **after the user agrees to the download**, fetch public-domain recordings:
@@ -105,11 +129,12 @@ Read the names it kept: reject imitations and wrong sounds and fetch again with 
 ```
 .venv/Scripts/python scripts/mix_audio.py projects/<name>/audio/narration.wav projects/<name>/words.json public/audio/<name>.wav --sounds projects/<name>/sounds.json --sfx-dir sfx [--music music.wav]
 ```
-**Music.** If the user gives a music file, pass it with `--music`; if they give a video, take only its audio first (`ffmpeg -i <video> -vn -ac 1 -ar 48000 projects/<name>/audio/music.wav`). It is looped or cut to length and placed 7 dB under the voice. Tell the user that the right to use the track in a published video is theirs to check. Without a file, a plain synthesised pad is used.
+**Music.** For new Block3D projects, read music.txt. Default preview uses bgm.piano_logo by andriih with a 450 ms loop overlap. Use sounds.py prepare and mix_audio.py --bed-db 22. Verify source and rights before release. Listen across a repeat with narration and effects. Match settings on dubs. Blank music.txt restores the pad. Explicit --music overrides the selection.
 
 If the user gives a recording that holds many sounds, split it into numbered clips with `scripts/sfx_split.py <file> sfx/<pack>`, build them a page to play (the page must embed the audio; the app's file viewer does not play sound, so open it in their browser), and ask them to label the ones worth keeping. You cannot hear them: never guess what a sound is. Add their picks with `scripts/sfx_adopt.py`, which also rewrites `sfx/usage.md`.
 
 You cannot hear the mix. Tell the user which sounds are where and ask them to listen. To change only the sound of a finished video, re-mix and attach it without re-rendering: `ffmpeg -i out/<name>.mp4 -i public/audio/<name>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out/<name>_sfx.mp4`.
+For Block3D use scripts/render-parts.py from the working studio as described in PRODUKSI.md. Use a single GPU tab at native resolution. Time a representative range including a cut before estimating runtime. For episode 4 use bash scripts/render-ep4.sh from the repository root.
 The project is now render-ready (`projects/<name>/final.json` + the mixed audio). Tell the user it is ready, how long the render will take (about 10 seconds of start-up plus roughly 0.15 seconds per frame), and **ask them to tell you to render on this computer**. Give them the command too, in case they want to run it themselves:
 ```
 npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
@@ -119,11 +144,16 @@ npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/fi
 Run the command when the user says so. Use relative paths and always `--gl=angle`.
 
 ### 8. Quality review
+In Block3D, resolve every black-frame warning and check edit joins. Record intentional holds, missing evidence and untested audio in status.md. The 85-point target measures resemblance to the reference profile. It does not predict audience response.
+
 Follow `references/qa-and-learning.md` (section 3): timing check, measured score against the target profile, then a visual review with fresh eyes (a sub-agent if you can start one), then `qa_score.py log`. Report to the user: the final score, the previous videos' scores, the weakest categories with their numbers, and the frames you looked at. If the log prints **GOAL REACHED** (85 or more), say so first: the user asked to be reminded so the self-improving loop can be switched off.
 
 For Block3D episodes, follow the multilingual delivery section in PRODUKSI.md. At script approval plan Pubed dubs in Indonesian and Hindi. At stage 6 align both audio-only mixes to the English master. Obtain explicit permission before external synthesis. Keep Rocky as a separate Indonesian story. At stage 8 write localized titles and hashtags in release.json and run scripts/check-delivery.py on each project and master before handoff.
 
+After each master render, include the actual title and hashtags from release.json directly in the final chat response for each completed version. Use separate copyable blocks for Rocky (ID) and Pubed (EN, ID, HI). Also link the metadata file.
+
 ### 9. Learn
+In Block3D from episode 3 onward, choose one improvement per episode across both channels. Use the approved baseline for everything else. Prioritize story and regular release. Record the test shot and acceptance evidence in status.md. Carry other creative ideas forward. Keep normal approvals and technical QA. A style score below 85 alone never blocks delivery. See [production cadence](../PRODUKSI.md).
 While `lab/config.json` has `"self_improve": true`: write `lab/reports/<name>.md`, update `lab/lessons.md`, and build wrong defaults into the studio's engine as described in `references/qa-and-learning.md`. Tell the user what will be done differently next time.
 
 ## Rules that hold at every stage

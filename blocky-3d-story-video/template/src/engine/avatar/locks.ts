@@ -11,10 +11,10 @@ const V = THREE.Vector3;
 let fibres: THREE.DataTexture | undefined;
 function strandTexture() {
   if (fibres) return fibres;
-  const width = 512, height = 128;
+  const width = 1024, height = 128;
   const pixels = new Uint8Array(width * height * 4);
   const rand = rng(4873);
-  const tones = Array.from({length: 80}, () => (rand() - 0.5) * 72);
+  const tones = Array.from({length: 220}, () => (rand() - 0.5) * 74);
   for (let y = 0; y < height; y++) {
     const t = y / height;
     for (let x = 0; x < width; x++) {
@@ -23,9 +23,12 @@ function strandTexture() {
       const k = u / tau * tones.length + tones.length;
       const f = k % 1, i = Math.floor(k);
       const fine = THREE.MathUtils.lerp(tones[i % tones.length], tones[(i+1) % tones.length], f);
-      const value = 172 + fine + 22 * Math.cos(u*12) + 15 * Math.sin(u*28 + 3*t) + 9 * Math.sin(105*u);
+      const value = 172 + fine + 6 * Math.cos(u*59) + 7 * Math.sin(u*131 + 3*t) + 6 * Math.sin(212*u);
       const idx = (y*width + x)*4;
-      pixels.fill(Math.min(value, 255), idx, idx+3);
+      const warmth = 8*Math.sin(79*u) + .19*fine;
+      pixels[idx] = Math.min(255,value+warmth);
+      pixels[idx+1] = Math.min(255,value);
+      pixels[idx+2] = Math.min(255,value-warmth);
       pixels[idx+3] = 255;
     }
   }
@@ -56,9 +59,9 @@ function baseHair() {
   return dome;
 }
 
-export function layeredHair(style: GuidedStyle | "curly" | "spikyTop" | "curtain" | "wavyFringe", color: string) {
+export function layeredHair(style: GuidedStyle | "curly" | "spikyTop" | "curtain" | "wavyFringe" | "windswept" | "twinTails", color: string) {
   const hair = new THREE.Group();
-  const feathered = style === "curtain" || style === "wavyFringe";
+  const feathered = style === "twinTails" ||  style === "curtain" || style === "wavyFringe" || style === "windswept";
   const guided = !feathered && style !== "spikyTop" && style !== "curly";
   const curly = style === "curly";
   const tint = new THREE.Color(color);
@@ -73,15 +76,57 @@ export function layeredHair(style: GuidedStyle | "curly" | "spikyTop" | "curtain
   // Sweep a tapering cross-section along a guide. Parallel transport keeps the
   // strand direction continuous around bends. All locks share one draw call.
   let flatten = false;
+  // Separate stream preserves the original haircut and animation when adding wisps.
+  const detail = rng(9127);
+  const layers = rng(814);
   function lock(radius: number, ...points: Point[]) {
-    const path = new THREE.CatmullRomCurve3(points.map(p => new V(...p)));
-    const frames = path.computeFrenetFrames(segments, false);
+    sweep(radius, points, false);
+    if (radius < .065) return;
+    // Overlapping ribbons hug the main lock. Offset sideways and stagger the tips.
+    const side = layers() < .5 ? -1 : 1;
+    for (const sign of [side,-side]) {
+      const height = (.46+.26*layers())*radius;
+      const spread = sign*(.27+.38*layers())*radius;
+      const drop = (.08-layers()*.31)*radius;
+      const guide = points.map(([x,y,z],i):Point => {
+        const t=i/(points.length-1);
+        const offset = new V(x,y-1,z).normalize().multiplyScalar(height*Math.sin(t*2.6))
+          .addScaledVector(new V(z,0,-x).normalize(),spread*Math.sin(t*2));
+        return [x+offset.x,y+offset.y+drop*t*t,z+offset.z];
+      });
+      sweep(radius*(.18+.11*layers()),guide,true);
+    }
+    if (layers() > .32) return;
+    const end = points[points.length-1];
+    const root = points[points.length-2];
+    const offset = new V(end[0],end[1]-1,end[2]).normalize().multiplyScalar(radius*.42)
+      .addScaledVector(new V(end[2],0,-end[0]).normalize(),side*radius*.73);
+    sweep(.006+.004*layers(),[root,[end[0]+offset.x,end[1]+offset.y,end[2]+offset.z]],true);
+  }
+  function sweep(radius: number, points: Point[], fine: boolean) {
+    const nodes = points.map(p => new V(...p));
+    const first = nodes[0], last = nodes[nodes.length-1];
+    // A single quadratic arc has no inflection. Keep small tips close to the chord.
+    const middle = first.clone().lerp(last,.5);
+    const bend = nodes.length === 2 ? new V(last.x,last.y-1,last.z)
+      : nodes[Math.floor(nodes.length/2)].clone().sub(middle);
+    const axis = last.clone().sub(first).normalize();
+    bend.addScaledVector(axis,-bend.dot(axis)).normalize();
+    const path = radius < .06 && (!fine || nodes.length === 2)
+      ? new THREE.QuadraticBezierCurve3(first,middle.addScaledVector(bend,.19*first.distanceTo(last)),last)
+      : new THREE.CatmullRomCurve3(nodes);
+    const steps = fine ? 14 : segments;
+    const frames = path.computeFrenetFrames(steps, false);
     const start = positions.length / 3;
-    const shift = rand(), tone = 1.5 + .48*rand();
-    for (let i=0; i<=segments; i++) {
-      const t=i/segments, center=path.getPointAt(t);
+    const random = fine ? detail : rand;
+    const shift = random(), tone = 1.19 + 1.04*random();
+    const pigment = tint.clone().offsetHSL((detail()-.5)*.043,(detail()-.5)*.11, (detail()-.4)*.056);
+    if (fine && radius < .012) pigment.lerp(new THREE.Color("#ffdda9"),.045);
+    for (let i=0; i<=steps; i++) {
+      const t=i/steps, center=path.getPointAt(t);
       const width = radius * (.015 + Math.pow(Math.sin(Math.PI * t), curly ? .52 : .68) * (1.31-.64*t));
-      const hue = tint.clone().multiplyScalar(tone*(feathered || guided ? 1.35 : 1)*(.66+.53*Math.sin(t*Math.PI)));
+      const sheen = Math.exp(-Math.pow((t-.39-.06*shift)/.075,2));
+      const hue = pigment.clone().multiplyScalar((1+.3*sheen)*tone*(feathered || guided ? 1.35 : 1)*(.66+.53*Math.sin(t*Math.PI)));
       const outward = new V(center.x,center.y-1,center.z).normalize();
       outward.addScaledVector(frames.tangents[i],-outward.dot(frames.tangents[i])).normalize();
       for (let j=0; j<=sides; j++) {
@@ -89,7 +134,7 @@ export function layeredHair(style: GuidedStyle | "curly" | "spikyTop" | "curtain
         const r=width*(1+.033*Math.sin(a*4 + t*3 + shift*tau));
         const point = center.clone().addScaledVector(frames.normals[i], r*Math.cos(a))
           .addScaledVector(frames.binormals[i], r*Math.sin(a));
-        if (flatten) point.addScaledVector(outward,-.48*(point.dot(outward)-center.dot(outward)));
+        if (flatten && radius > .012) point.addScaledVector(outward,-.48*(point.dot(outward)-center.dot(outward)));
         positions.push(point.x, point.y, point.z);
         // Pin roots, let free ends lag behind each gesture.
         const weight = t*t*(.65+.35*shift)*(curly ? .75 : 1);
@@ -122,8 +167,24 @@ export function layeredHair(style: GuidedStyle | "curly" | "spikyTop" | "curtain
     if (feathered) {
       flatten = true;
       // Vary part, fall and curl independently. Small wisps break up the outline.
-      const wavy = style === "wavyFringe";
-      const part = wavy ? -.17 : .035;
+      const wavy = style === "wavyFringe" || style === "windswept";
+      const part = style === "windswept" ? -.32 : wavy ? -.17 : .035;
+      if (style === "windswept") {
+        for (let i=0;i<16;i++) {
+          const t=i/15;
+          lock(.045+.05*rand(),[-.33,1.39,.16-t*.46],[-.12,1.55,.48-t*.87],
+            [.28,1.55+.13*rand(),.57-t*1.06],[.61,1.32+.16*rand(),.51-t*.99],
+            [.66+.19*rand(),1.12+.33*rand(),.54-t*1.03]);
+        }
+      }
+      if (style === "twinTails") {
+        for (const s of [-1,1]) for (let i=0;i<14;i++) {
+          const a=tau*i/14, x=.14*Math.cos(a), z=.17*Math.sin(a);
+          lock(.107,[s*.39,1.22,-.26],[s*.65,1.32,-.37],
+            [s*(.86+x),1.25+x,-.4+z],[s*(.92+x),.76,-.43+z],
+            [s*(.8+x),.24,-.54+z],[s*(.93+x),-.13-.32*rand(),-.48+z]);
+        }
+      }
       for (const sign of [-1,1]) {
         for (let i=0;i<10;i++) {
           const a = .77 + i*.247;

@@ -23,3 +23,12 @@ coverage/
 /extra-sounds/pixabay/
 /blocky-studio/
 /assets/inbox/
+
+__pycache__/
+*.pyc
+
+# Restored from the private submodule by scripts/restore-workspace.py
+/CapCut-*.txt
+/*05*.html
+/BANK-CERITA.md
+/RENCANA-EPISODE-*.md

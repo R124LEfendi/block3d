@@ -2,7 +2,24 @@
 
 **Mulai dari akting.** Kalau pintu diketuk, penonton seharusnya sudah bisa menebak siapa yang takut dan siapa yang menunggu, bahkan ketika suara dimatikan. Tatapan, jeda dan reaksi lebih menentukan daripada jumlah model 3D di ruangan.
 
-Gunakan halaman ini untuk memilih bahan. [Alur produksi](PRODUKSI.md) memandu agen sampai pemeriksaan akhir. Status di bawah mencatat isi repo sebelum pilot pertama.
+Gunakan halaman ini untuk memilih bahan. [Alur produksi](PRODUKSI.md) memandu agen sampai pemeriksaan akhir. Bagian inventaris awal mencatat isi repo sebelum pilot pertama.
+
+## Daftar peningkatan kualitas setelah episode 2
+
+Mulai episode 3 pilih satu peningkatan bersama untuk Rocky dan Pubed sesuai [alur produksi](PRODUKSI.md#mulai-episode-3--satu-peningkatan-setiap-episode). Sisanya menunggu giliran. Usulan pertama adalah sinkronisasi bunyi kontak dengan gerak. [Panduan gerak dengan contoh JSON](blocky-3d-story-video/references/direction.md) berlaku untuk studio aktif dan proyek baru dari template. Hanya adegan yang diberi parameter baru berubah. Master terdahulu disimpan.
+
+| Prioritas | Pekerjaan | Status dan cara membuktikan |
+|---|---|---|
+| 1 | Gerak kamera | Tersedia `camera.move` untuk orbit, maju dan mundur bertempo. Tinjau bila empat shot mengulang perubahan jarak dan target. |
+| 1 | Tatapan, reaksi dan rambut | Tersedia `reaction` dengan jeda mata, kepala, badan dan rambut. Periksa arah pada shot balasan. Gunakan `eyesOnly` ketika tubuh membeku. |
+| 1 | Frame rusak | Pemeriksaan rentang waktu di check-story dan deteksi frame hampir hitam di check-delivery. Tinjau fade dan sambungan. |
+| 2 | Detail lingkungan | Tersedia material prosedural untuk aspal, plester dan denim. Demo Rocky memakai variasi jendela dan tanaman. Tambahkan variasi set lain setelah uji visual. |
+| 2 | Hubungan tokoh dengan benda | Demo Pubed memperlihatkan bahu di depan kaca, jari dan tombol. Kontak jari diatur khusus untuk adegan ini. Uji pegangan payung, langkah, dan sentuhan pagar secara terpisah. |
+| 2 | Cahaya | Episode 2 memakai lapisan scenery untuk cahaya jalan dan laundry, pohon, percikan hujan, keranjang dan detergen. Tinjau siluet pada ukuran ponsel. |
+| 3 | Resolusi | Target master 1080 × 1920 pada 30 fps. Cek resolusi file, tampilan caption, frame gelap dan durasi tiap trek. |
+| 3 | Persetujuan dan evaluasi | Render episode 2 disetujui. Lihat [uji gerak](portrait/episode-02/upgrade/README.md) dan [uji lingkungan](portrait/episode-02/scenery/review.html). Target gaya 85/100 hanya diukur pada master lengkap. |
+
+Bahan tambahan dari pemilik bersifat opsional. Yang paling berguna berikutnya adalah GLB payung lipat dengan gagang terpisah, satu pagar sekolah dan detail etalase laundry. Sertakan sumber dan bukti lisensi. Engine dapat membuat tekstur dan objek sederhana sendiri. Tidak perlu mengunduh aset untuk mencoba demo.
 
 ## Yang aku butuhkan darimu
 
@@ -31,7 +48,8 @@ Gunakan [panduan dua channel](channels/README.md) dan [pustaka privat](assets/RE
 |---|---|
 | [Skill Remotion](blocky-3d-story-video/SKILL.md) dengan 10 set, 8 pencahayaan, aktor jamak, kedip, tatapan, mulut per kata, lintasan, kerumunan, hujan dan asap | `look` satu arah per aktor per shot. Mulut mengikuti rentang kata, belum menyamai tiap fonem. Properti di tangan yang terdaftar hanya `spear` |
 | [Studio Vite](STUDIO.md) untuk eksplorasi cepat, gerak napas, pakaian, cuaca dan kamera | `StoryShot.actor` tunggal dan subtitle per baris. Proyek ini punya format sendiri. Pemuat GLB tersedia di [Remotion](assets/README.md). Vite belum mendukungnya |
-| [97 rekaman beserta kredit](extra-sounds/INDEX.md) dan 18 WAV bawaan template | Dua BGM termasuk di dalam 97. Paket 18 WAV punya keterangan asal dari pemilik template. Pastikan izin pemakaian untuk produksi ini. Belum ada penilaian dengar tiap file |
+| [106 rekaman beserta kredit](extra-sounds/INDEX.md) dan 18 WAV bawaan template | Tiga BGM termasuk di dalam 106. Paket 18 WAV punya keterangan asal dari pemilik template. Pastikan izin pemakaian untuk produksi ini. Belum ada penilaian dengar tiap file |
+| [35 model GLB](assets/models.json) | 4 hasil konversi OBJ memakai material sementara. [Daftar aset baru](assets/README.md#aset-bank-cerita) |
 | Profil target dan [pelajaran produksi](blocky-3d-story-video/template/lab/lessons.md) | Angka historis milik contoh skill. Belum ada skor video baru, naskah terpilih, VO final atau gambar target pribadi |
 
 ## Yang akan dibuat agen
@@ -87,3 +105,9 @@ Teks kredit final =
 - [ ] Mix terdengar jelas di ponsel, pemeriksaan teknis lolos, dan pemilik menyetujui render penuh.
 
 Keberhasilan artistik diuji lewat adegan dan respons penonton. Pendapatan dinilai dari hasil tayang dan biaya nyata. Skor gaya tidak memprediksi pendapatan.
+
+## Lab 06 · 23 Desember 2026
+
+[Video tes](portrait/lab-06/Jalan.mp4) · [Rocky](portrait/lab-06/Rocky.png) · [Pubed](portrait/lab-06/Pubed.png) · [Kios](portrait/lab-06/Kios.png)
+
+Set market06, dua kandidat hoodie dan aturan penyutradaraan tersedia. Jalankan python3 ../scripts/lab06.py dari blocky-studio untuk menghasilkan out/demo06.json bagi komposisi Final. Uji 310 frame 540 × 960 tanpa audio. Cuplikan ini menyandingkan kedua hero untuk membandingkan kostum. Produksi channel tetap terpisah. Belum ada ruangan dalam kios atau desa. Pilihan kostum menunggu penilaian.

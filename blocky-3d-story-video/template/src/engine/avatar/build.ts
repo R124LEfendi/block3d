@@ -38,6 +38,7 @@ export class Avatar {
   private expression = "";
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
+    this.root.scale.setScalar(def.scale ?? 1);
     const { skin, outfit } = def;
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
@@ -46,6 +47,28 @@ export class Avatar {
     const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
     const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
     torso.position.y = 3;
+    if(outfit.torso.kind==="hoodie"){
+      const rocky=outfit.torso.badge==="rocky";
+      const add=(geo:THREE.BufferGeometry,color:string,x:number,y:number,z:number)=>{
+        const m=shadow(new THREE.Mesh(geo,mat({color})));m.position.set(x,y,z);this.lean.add(m);return m;
+      };
+      const dark="#132033";
+      const hood=add(new THREE.SphereGeometry(.85,24,16),outfit.torso.color,0,3.58,-.54);
+      hood.scale.set(1,.91,.55);
+      const rim=add(new THREE.TorusGeometry(.72,.125,10,40),rocky?dark:"#233676",0,3.97,-.14);
+      rim.rotation.x=Math.PI/2;
+      for(const s of [-1,1]){
+        if(rocky){
+          add(new THREE.CylinderGeometry(.24,.24,.19,24),dark,s*.53,3.78,.585).rotation.x=Math.PI/2;
+          add(new THREE.CylinderGeometry(.162,.162,.03,24),"#18c7ca",s*.53,3.78,.689).rotation.x=Math.PI/2;
+          add(new THREE.CylinderGeometry(.126,.126,.04,24),dark,s*.53,3.78,.705).rotation.x=Math.PI/2;
+        }else{
+          add(new THREE.SphereGeometry(.18,16,12),"#412742",s*.73,4.01,-.54);
+          add(new THREE.SphereGeometry(.13,16,12),"#fdab69",s*.73,4.02,-.448);
+          add(new THREE.CylinderGeometry(.024,.024,.47,8),"#ffdd49",s*.35,3.76,.537);
+        }
+      }
+    }
     this.lean.add(torso);
 
     const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
@@ -98,6 +121,13 @@ export class Avatar {
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
+      // Aim both squared sleeve ends just below the nose.
+      const cover = v("coverMouth");
+      if (cover) {
+        const direction = new THREE.Vector3(-sx*.59,.035,.81).normalize();
+        const closed = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),direction);
+        this.shoulder[s].quaternion.slerp(closed,cover);
+      }
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
     }
     if (this.tips) {

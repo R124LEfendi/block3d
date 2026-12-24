@@ -57,3 +57,9 @@ sets.add("coop", coop);
 import {kampung,pilotProps} from './pilot';
 sets.add("kampung",kampung);
 vfx.add("pilotProps",pilotProps);
+
+import {market06} from "./market06";
+sets.add("market06",market06);
+
+import "./episode05";
+import "./commuter";

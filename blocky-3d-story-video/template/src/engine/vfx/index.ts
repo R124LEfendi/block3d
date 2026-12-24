@@ -426,15 +426,41 @@ vfx.add("cloud", (p, seed) => {
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]
 vfx.add("props", (p) => {
   const g = new THREE.Group();
+  const motion: ((f:number)=>void)[] = [];
   for (const it of (p.items ?? []) as any[]) {
     const s = it.size ?? [1, 1, 1];
     const geo = it.shape === "cyl" ? new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], 20) : new THREE.BoxGeometry(s[0], s[1], s[2]);
     const mat = new THREE.MeshStandardMaterial({ color: it.color ?? "#8a7a6a", roughness: 0.9, emissive: it.glow ? new THREE.Color(it.color ?? "#ffffff") : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
+    if (it.label && typeof document !== "undefined") {
+      const canvas=document.createElement("canvas");
+      canvas.width=512; canvas.height=128;
+      const ctx=canvas.getContext("2d")!;
+      ctx.fillStyle=it.color;ctx.fillRect(0,0,512,128);
+      ctx.font="bold 88px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillStyle=it.ink??"#ffffff";ctx.fillText(it.label,256,67,490);
+      mat.color.set(0xffffff);
+      mat.map=new THREE.CanvasTexture(canvas); mat.map.colorSpace=THREE.SRGBColorSpace;
+    }
     const m = new THREE.Mesh(geo, mat);
     m.position.set(...((it.pos ?? [0, 0, 0]) as [number, number, number]));
     m.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
     m.castShadow = m.receiveShadow = true;
     g.add(m);
+    if (it.spin || it.rise || it.grow) {
+      const rz=m.rotation.z, y=m.position.y;
+      motion.push(f=>{
+        const t=Math.max(0,f-(it.delay??0)), u=Math.min(1,t/Math.max(1,it.span??15));
+        m.rotation.z=rz+(it.spin??0)*t;
+        m.position.y=y+(it.rise??0)*u;
+        if(it.grow) m.scale.setScalar(it.grow>0?u:1-u);
+      });
+    }
   }
-  return { object: g, update: () => {} };
+  return { object: g, update: (f:number) => motion.forEach(fn=>fn(f)) };
 });
+
+import {scenery} from "./scenery";
+vfx.add("scenery",scenery);
+
+import {clueLight} from "./clueLight";
+vfx.add("clueLight",clueLight);

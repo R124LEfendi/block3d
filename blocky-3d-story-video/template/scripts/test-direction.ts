@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import * as THREE from "three";
+import { react, moveProgress } from "../src/engine/anim/direction";
+import { evalCamera } from "../src/engine/camera/eval";
+import { shotSpec } from "../src/schema/shots";
+
+const move = {from: 2,to: 22,arc: 20,push: .2};
+const cam = new THREE.PerspectiveCamera();
+const spec = { keys: [{ f:0,pos:[0,0,10] as [number,number,number],target:[0,0,0] as [number,number,number] }] };
+const camera = shotSpec.shape.camera;
+assert(camera.safeParse(spec).success);
+assert(camera.safeParse({...spec,move}).success);
+for (const bad of [{to:2},{arc:30},{push:1},{push:0,arc:0}])
+  assert(!camera.safeParse({...spec,move:{...move,...bad}}).success);
+assert.deepEqual([0,2,12,22,60].map(f=>moveProgress(move,f)),[0,0,.5,1,1]);
+const sample=(f:number)=>{
+  evalCamera(cam,{...spec,move},f);
+  return cam.position.clone();
+};
+const pos=sample(12.5);
+assert(Math.abs(sample(22).length()-8)<1e-6);
+assert(Math.abs(Math.atan2(cam.position.x,cam.position.z)-20*Math.PI/180)<1e-6);
+assert(pos.equals(sample(12.5)));
+evalCamera(cam,spec,20);
+assert(Math.abs(cam.position.z-10)<1e-6);
+const cue={at:5,x:1,y:-1};
+const p:Record<string,number>={};
+assert.equal(react(p,cue,4),undefined);
+assert.deepEqual(react(p,cue,7),[.04,-.04]);
+assert.deepEqual(p,{});
+react(p,cue,11);
+assert(p.headYaw>0 && !p.torsoPitch);
+const still={headPitch:3};
+react(still,{...cue,eyesOnly:true},26);
+assert.deepEqual(still,{headPitch:3});
+const settled:Record<string,number>={};
+react(settled,cue,26);
+assert.equal(settled.headYaw,16);
+assert(!settled.hairSway);
+console.log("OK · camera, timing, fractional seek, reaction, frozen body, legacy shot");

@@ -29,12 +29,30 @@ import { shotsFile } from "../src/schema/shots";
 const dir = process.argv[2];
 if (!dir) { console.error("usage: npx tsx scripts/build-video.ts projects/<name>"); process.exit(1); }
 const story = JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"));
-const { words, speech_end } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number }[] };
-const FPS = 30, HOLD = story.endHoldFrames ?? 32; // 1.08 s of silent picture, as on the reference
-const SOUNDS = ["hit", "whoosh"];
+const archived = story.format === undefined && ["example", "bayangan-indonesia", "reflection-global", "lomba-diam-indonesia", "telur-emas-global"].includes(path.basename(dir));
+if (!archived && story.format === "drama") {
+  const timing = path.join(dir, "words.json");
+  for (const source of ["audio/narration.wav", "script.txt"]) {
+    const src = path.join(dir, source);
+    if (fs.existsSync(src) && fs.existsSync(timing) && fs.statSync(src).mtimeMs > fs.statSync(timing).mtimeMs)
+      throw new Error(source + " changed after alignment. Regenerate words.json before building.");
+  }
+}
+const format = story.format ?? "drama";
+if (!["drama", "slapstick"].includes(format)) throw new Error("Unknown story format");
+const silent = format === "slapstick";
+if (silent && (!Number.isInteger(story.durationFrames) || story.soundWords?.length ||
+    story.shots.some((s: any) => s.cue != null || s.cueSound != null || s.actors?.some((a: any) => a.talk))))
+  throw new Error("Slapstick needs durationFrames and no dialogue or word cues");
+const { words, speech_end } = silent ? {words: [], speech_end: story.durationFrames / 30} : JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number }[] };
+const FPS = 30, HOLD = silent ? 0 : story.endHoldFrames ?? 32; // 1.08 s of silent picture, as on the reference
+const SOUNDS = ["hit", "whoosh", "switchTick", "floorFan", "stepTap"];
 const checkWord = (i: number) => { if (!Number.isInteger(i) || i < 0 || i >= words.length) throw new Error(`word index ${i} out of range (0..${words.length - 1})`); };
 const frameOf = (i: number) => { checkWord(i); return Math.round(words[i].t * FPS); };
 const total = Math.round(speech_end * FPS) + HOLD;
+if (!Number.isInteger(HOLD) || HOLD < 0 || !story.shots.length) throw new Error("Invalid hold or empty shots");
+if (silent ? total < 600 || total > 900 : !words.length || (!archived && !(Math.round(speech_end * FPS) > 3000)))
+  throw new Error("Drama requires >100s of narration. Slapstick requires 20–30s.");
 
 const names: string[] = story.names ?? [], caps: string[] = story.sfx ?? [];
 const captionText = (spoken: string) => {
@@ -61,7 +79,13 @@ const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: numb
 });
 captions.sort((a, b) => a.f - b.f);
 
-const starts: number[] = story.shots.map((s: { id: string; cue?: number; cueSound?: number }, i: number) => {
+const starts: number[] = story.shots.map((s: { id: string; startFrame?: number; cue?: number; cueSound?: number }, i: number) => {
+  if (silent) {
+    const frame = s.startFrame ?? (i ? -1 : 0);
+    if (!Number.isInteger(frame) || frame < 0 || frame >= total || (!i && frame !== 0))
+      throw new Error("Invalid startFrame for " + s.id);
+    return frame;
+  }
   if (i === 0) return 0;
   if (s.cueSound !== undefined) { if (soundFrames[s.cueSound] === undefined) throw new Error(`shot ${s.id}: cueSound ${s.cueSound} is not in soundWords`); return soundFrames[s.cueSound]; }
   if (s.cue === undefined) throw new Error(`shot ${s.id}: needs "cue" (a word index) or "cueSound"`);
@@ -73,7 +97,7 @@ const shots = story.shots.map((s: any, i: number) => {
   const start = starts[i], frames = (i + 1 < starts.length ? starts[i + 1] : total) - start;
   if (frames < 3) throw new Error(`shot ${s.id}: only ${frames} frames long`);
   const local = (w: number) => frameOf(w) - start;
-  const { cue, cueSound, sound, ...rest } = s;
+  const { travelReason, startFrame, cue, cueSound, sound, ...rest } = s;
   if (sound) { if (!SOUNDS.includes(sound)) throw new Error(`shot ${s.id}: unknown sound "${sound}". Known: ${SOUNDS.join(", ")}`); sounds.push({ t: start / FPS, type: sound }); }
   // recorded sounds: "sfx": [{ type, word | at (local frames), dur: seconds | "shot" (a looped background layer), gain: dB, lead: seconds }]
   // lead = start that many seconds BEFORE the named frame (a riser as long as its lead ends exactly on the cut)
@@ -112,6 +136,28 @@ const shots = story.shots.map((s: any, i: number) => {
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
+// Guard forward locomotion before writing render inputs. Explicit acting exceptions stay visible in check-story.
+if (!archived) for (const [index, shot] of file.shots.entries()) {
+  const reason = story.shots[index].travelReason;
+  if (typeof reason === "string" && reason.trim()) continue;
+  for (const actor of shot.actors) {
+    const path = actor.path ?? [];
+    for (let j = 1; j < path.length; j++) {
+      const a = path[j-1], b = path[j], frames = b.f - a.f;
+      const dx = b.pos[0]-a.pos[0], dz = b.pos[1]-a.pos[1], dist = Math.hypot(dx,dz);
+      const travel = actor.clips?.filter(c => c.at < b.f && (c.clip === "walk" || c.clip === "runLeaning")).pop();
+      if (!travel || dist < .001 || frames <= 0) continue;
+      const run = travel.clip === "runLeaning";
+      const cadence = 2*dist*FPS / ((run ? 6.5 : 4.6)*frames);
+      const angle = Math.atan2(dx,dz)*180/Math.PI;
+      const delta = Math.abs((((actor.yaw ?? angle)-angle)%360+540)%360-180);
+      const issues = [];
+      if (delta > 35) issues.push("yaw conflicts with path");
+      if (frames >= FPS/2 && cadence < (run ? 2.6 : 1.4)) issues.push("slow gait");
+      if (issues.length) throw new Error(shot.id+" "+actor.character+": "+issues.join(", ")+". Omit yaw, adjust travel time or explain intentional motion in travelReason.");
+    }
+  }
+}
 checkHair(file.cast ?? castFile.parse(defaultCast));
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));

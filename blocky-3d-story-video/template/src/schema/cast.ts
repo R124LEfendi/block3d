@@ -2,9 +2,10 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "curtain", "wavyFringe", "bald", "beanie", "rainHat"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "curtain", "wavyFringe", "bald", "beanie", "rainHat", "windswept", "twinTails", "baseballCap", "bucketHat", "beret"] as const;
 
 const torso = z.discriminatedUnion("kind", [
+  z.object({ kind:z.literal("hoodie"), color:hex, badge:z.enum(["rocky","monkey"]) }).strict(),
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
   z.object({ kind: z.literal("varsity"), color: hex, strip: hex, trim: hex.optional() }).strict(),
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
@@ -13,6 +14,7 @@ const torso = z.discriminatedUnion("kind", [
 ]);
 
 export const characterDef = z.object({
+  scale: z.number().positive().optional(),
   skin: hex,
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({

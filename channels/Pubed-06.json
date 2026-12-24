@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "skin": "#F7BD91",
+    "hair": {
+      "style": "curtain",
+      "color": "#282041"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "hoodie",
+        "color": "#3652DE",
+        "badge": "monkey"
+      },
+      "sleeves": {
+        "color": "#18BEB2",
+        "cuff": "#142239"
+      },
+      "legs": {
+        "color": "#24314E",
+        "shoes": "#F5F2DA"
+      }
+    }
+  }
+}

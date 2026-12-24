@@ -1,4 +1,46 @@
 {
+  "baby-dragon-green": {
+    "file": "models/baby-dragon-green.glb",
+    "page": null,
+    "triangles": 500004,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "f8a43316865eacb0ae58a412cbb0744f40077b9300a203c6f8790c7133b7528f",
+    "original_file": "2koepd4v.glb"
+  },
+  "barbecue-grill": {
+    "file": "models/barbecue-grill.glb",
+    "page": null,
+    "triangles": 44864,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "148ed461d6f56bb34f47d65bbd6520410cec7536f4045a3de4c622683678c997",
+    "original_file": "BarbequeGrill.obj",
+    "source_file": "sources/BarbequeGrill.obj",
+    "source_sha256": "2f8d0e33351b095e52f2860d03ad4ab0dc674abaf1fb6a653cb8cb1c8dbd059c",
+    "materials": "temporary"
+  },
+  "block-explorer": {
+    "file": "models/block-explorer.glb",
+    "page": null,
+    "triangles": 39187,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "c8780a6f6418457b86e50cdde72fce40290d6b08f67f0a398f496552c4c80f37",
+    "original_file": "5pwc50te.glb"
+  },
+  "color-cylinders": {
+    "file": "models/color-cylinders.glb",
+    "page": null,
+    "triangles": 69840,
+    "meshes": 24,
+    "animations": [],
+    "sha256": "f74ca8acf8ef1b9e1583b7064dc6ba7a6b3bd8bec36bf89277a054575075e943",
+    "original_file": "3d-model.obj",
+    "source_file": "sources/3d-model.obj",
+    "source_sha256": "4e2d31ac5f59a6353b5fc4fc5e7c9a4af51211692377e3910d999d2127d7797b",
+    "materials": "temporary"
+  },
   "eiacreations-fried-5529": {
     "file": "models/eiacreations-fried-5529.glb",
     "page": null,
@@ -6,6 +48,17 @@
     "meshes": 2,
     "animations": [],
     "sha256": "d3c869f5f2dcfe98baa8d95701a29010707594e04cd9ac0209e68dbe5c0ea7f9"
+  },
+  "febrianes86-camera-4278": {
+    "file": "models/febrianes86-camera-4278.glb",
+    "page": null,
+    "triangles": 62400,
+    "meshes": 8,
+    "animations": [],
+    "sha256": "4785b91ba7898b27ba4819b586332fc7a76d3889d0680c879d88ac66d3847734",
+    "original_file": "febrianes86-camera-4278.glb",
+    "creator": "febrianes86",
+    "source_id": "4278"
   },
   "febrianes86-football-5197": {
     "file": "models/febrianes86-football-5197.glb",
@@ -211,6 +264,29 @@
     "animations": [],
     "sha256": "afabaa297f20b9b351e394ec2c0f60473723004a9853af2fca2d3cd01fd897b0"
   },
+  "quaternius_cc0-washing-machine-681": {
+    "file": "models/quaternius_cc0-washing-machine-681.glb",
+    "page": null,
+    "triangles": 304,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "e63d2f4c64bd035fd00670da3b757135e373176dae75a5318bec7fe9a3389314",
+    "original_file": "quaternius_cc0-washing-machine-681.glb",
+    "creator": "quaternius_cc0",
+    "source_id": "681"
+  },
+  "subway-car": {
+    "file": "models/subway-car.glb",
+    "page": null,
+    "triangles": 426164,
+    "meshes": 188,
+    "animations": [],
+    "sha256": "206fc98b07fc4010965063a1e52192511fcac178c3696cc5777405eb473c5470",
+    "original_file": "SubwayBar.obj",
+    "source_file": "sources/SubwayBar.obj",
+    "source_sha256": "8a07d0a76c03888332763dea4d3c4a2cb62e9b2290809f220dff7cb7aae8eec7",
+    "materials": "temporary"
+  },
   "thehalaldesign-satay-5436": {
     "file": "models/thehalaldesign-satay-5436.glb",
     "page": null,
@@ -218,5 +294,26 @@
     "meshes": 44,
     "animations": [],
     "sha256": "9a65a367008888adbea0a4f78a3c8cd0ebcd41172596e641d9897df78e76cde1"
+  },
+  "toast-slices": {
+    "file": "models/toast-slices.glb",
+    "page": null,
+    "triangles": 7404,
+    "meshes": 3,
+    "animations": [],
+    "sha256": "19522876407dd3e7a78633ed332c63d79f999bf586f52029e549f035c4ef8818",
+    "original_file": "toasts.obj",
+    "source_file": "sources/toasts.obj",
+    "source_sha256": "dd02798c8cf4fbeba59e000b4fddda68cb25c0be6e6c7fba6b1584e057d89712",
+    "materials": "temporary"
+  },
+  "white-wizard": {
+    "file": "models/white-wizard.glb",
+    "page": null,
+    "triangles": 9800,
+    "meshes": 1,
+    "animations": [],
+    "sha256": "06f446b4189d9651562fd472d4978cc65884a005c860e5f3d9a6de9d06a4b1bb",
+    "original_file": "q0lqa.glb"
   }
 }

@@ -22,7 +22,7 @@ Pemeriksaan membutuhkan Python 3.10+ dan FFmpeg. Git biasa mengambil semua aset 
 
 ## Isi dan pemakaian
 
-- [Katalog audio](../extra-sounds/INDEX.md) memuat 10 WAV Freesound di repo utama serta 87 MP3 di `library/pixabay/`. Paket efek template tetap terpisah.
+- [Katalog audio](../extra-sounds/INDEX.md) memuat 10 WAV Freesound di repo utama serta 96 MP3 di `library/pixabay/`. Paket efek template tetap terpisah.
 - [Indeks GLB](models.json) memuat nama file relatif terhadap `library/`, jumlah mesh, segitiga, klip, checksum dan tautan yang ditemukan. Dua salinan `pixellabs-glb-3347` memiliki SHA-256 identik. Hanya satu disimpan di Git.
 - Simpan GLB utuh. Skrip cerita kelak memilih model, skala, posisi, arah, pivot, klip dan waktu animasi. Pemuat GLB tersedia di template Remotion. Untuk render, salin hanya model yang digunakan ke studio kerja, tunggu tekstur selesai dimuat lalu evaluasi animasi berdasarkan nomor frame. Jangan menerbitkan folder sumber sebagai bagian situs.
 - Untuk uji pertama pilih `quaternius_cc0-chick-816` atau `quaternius_cc0-chicken-817`. Keduanya memiliki `Idle`, `Idle_Peck` dan `Run`. Pintu 933 dan 934 memisahkan kusen, daun dan gagang. Uji titik engsel sebelum memutar daun bersama gagang. Merpati 3225 dan gerobak 801 masing-masing berupa satu mesh statis. Model gerai taco 6638 dan ayam 6650 melebihi 150 ribu segitiga per objek. Uji versi ringan untuk latar.
@@ -78,3 +78,17 @@ done
 `gerobak-bakso` berasal dari FBX lokal. Salinan GLB untuk pratinjau memuat tekstur hingga 512 piksel tanpa geometri jalan. Tiga referensi tambahan tidak ditemukan saat impor (`F006.TIF`, `asphalt_01_n.jpg`, `chipboard_01_normal_2k.jpg`). Warna logam, karet dan pegangan disesuaikan. Periksa gerobak saat kamera dekat. Pasangan `gal-b-slippers-3604` berwarna biru, jadi adegan sandal tertukar perlu dua warna. Verifikasi sumber dan izin sebelum rilis.
 
 Dua OBJ tetap di inbox sampai materialnya tersedia atau dibuat pengganti. Nama pasangan yang dirujuk adalah `Wooden_Cart_A.mtl` dan `wooden_car_toy_retro_2.mtl`. Pertahankan berkas tekstur yang dirujuk MTL jika tersedia.
+
+## Aset bank cerita
+
+Pratinjau lokal di `portrait/assets/model-baru.png`. Susunan dari kiri ke kanan sesuai tabel. Semua model baru statis. Periksa sumber dan hak penggunaan sebelum publikasi.
+
+| Baris | Kiri | Tengah | Kanan |
+|---|---|---|---|
+| 1 | `baby-dragon-green` | `block-explorer` | `white-wizard` |
+| 2 | `color-cylinders` | `barbecue-grill` | `subway-car` |
+| 3 | `toast-slices` | `febrianes86-camera-4278` | `quaternius_cc0-washing-machine-681` |
+
+- Sumber OBJ di `library/sources/`. Empat GLB hasil konversi memakai material sementara. Jika tersedia, tambahkan `3d-model.mtl`, `BarbequeGrill.mtl`, `SubwayBar.mtl`, `toasts.mtl` bersama tekstur rujukan. Bentuk silinder pada 3d-model.obj belum teridentifikasi lebih spesifik.
+- Naga 500.004 segitiga dan gerbong 426.164 segitiga perlu uji beban. Kamera punya delapan mesh. Mesin cuci hanya satu mesh.
+- Delapan rekaman tambahan diberi ID terpisah. Kredit bertanda `filename_only` mengikuti nama unduhan. Lengkapi URL sumber dan cek izin sebelum menghapus tanda itu. Gunakan `foley.door_knock_alt` untuk versi baru agar ID lama tetap sama.

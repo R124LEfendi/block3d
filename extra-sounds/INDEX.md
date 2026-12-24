@@ -1,11 +1,13 @@
 # Katalog suara Block3D
 
-**97 rekaman** terdiri dari 10 WAV Freesound berlabel CC0 dan 87 MP3 dari 43 akun Pixabay, termasuk dua BGM. Paket [18 WAV untuk penyuntingan](../blocky-3d-story-video/template/sfx/usage.md) disimpan terpisah di template. `hit` dan `whoosh` dibuat mixer. ID lama dari kedua koleksi tetap berlaku.
+**106 rekaman** terdiri dari 10 WAV Freesound berlabel CC0 dan 96 MP3 dari 47 akun Pixabay, termasuk tiga BGM. Paket [18 WAV untuk penyuntingan](../blocky-3d-story-video/template/sfx/usage.md) disimpan terpisah di template. `hit` dan `whoosh` dibuat mixer. ID lama dari kedua koleksi tetap berlaku.
 
 - [manifest.json](manifest.json) memetakan ID ke lokasi relatif dari folder ini. Contoh, `foley.door_knock` menunjuk ke `../assets/library/pixabay/foley.door_knock.mp3`.
 - [credits.json](credits.json) menyimpan judul, akun pengunggah, halaman sumber, lisensi, durasi dalam detik dan SHA-256. Entri Pixabay juga memuat ID situs dan nama asli. Username dan ID dicocokkan dengan halaman Pixabay. Label pemakaian mengikuti katalog lama atau deskripsi sumber. Dengarkan rekaman sebelum memutuskan titik potong.
 - MP3 berada di [submodule privat](../assets/README.md). Di komputer baru gunakan clone rekursif. Periksa audio dengan `python3 scripts/sounds.py check` dari root. Perlu Python 3.10+ dan FFmpeg.
 - [Ketentuan Pixabay](https://pixabay.com/service/terms/) membatasi distribusi rekaman lepas. Gunakan sebagai bagian dari karya kreatif. Simpan bukti unduh dan periksa hak pihak lain, khususnya untuk meme, suara orang dan sampel musik. Nama akun menunjukkan pengunggah. Untuk `horror.scream_woman`, judul juga menyebut rekaman lain sehingga asal sampel perlu diperiksa. [Ringkasan lisensi](https://pixabay.com/service/license-summary/).
+
+- `bgm.piano_logo` · Piano Logo oleh andriih · Pixabay 652249 · 24,48 detik. Kredit berdasarkan nama file. Verifikasi sumber dan izin sebelum terbit.
 
 ## Memasang suara di Remotion
 
@@ -190,3 +192,18 @@ Alat menyalin WAV atau mengonversi MP3 terpilih ke `<studio>/sfx/<id>.wav` mono 
 | `comedy.stomach` | 2.77 | [Superv007](https://pixabay.com/sound-effects/people-cartoon-stomach-growling-sfx-357010/) | Perut keroncongan kartun (`vol 0.35`) |
 | `comedy.tabla` | 2.14 | [RibhavAgrawal](https://pixabay.com/sound-effects/musical-funny-african-tabla-230535/) | Tabla lucu (`vol 0.35`) |
 | `comedy.what` | 3.11 | [50986408](https://pixabay.com/sound-effects/film-special-effects-what-meme-388653/) | Meme "WHAT" (`vol 0.40`) |
+
+## Tambahan untuk bank cerita · 8
+
+Nama kreator dan ID berasal dari nama file. Halaman sumber, izin dan isi suara belum dikonfirmasi.
+
+| ID | Detik | Pengunggah · ID Pixabay | Kegunaan awal |
+|---|---:|---|---|
+| `foley.door_slide_wood` | 3.81 | alex_jauk · 227004 | Pintu kayu bergeser |
+| `foley.toc_toc` | 2.25 | beetpro · 11847 | Ketukan berulang |
+| `nature.bird_wings` | 4.92 | DRAGON-STUDIO · 463212 | Kepakan sayap burung |
+| `nature.dragon_wings` | 9.50 | DRAGON-STUDIO · 478385 | Kepakan sayap naga |
+| `foley.washing_machine` | 10.70 | feedthestraycats · 354187 | Putaran mesin cuci |
+| `foley.soccer_kick` | 0.79 | freesound_community · 37625 | Tendangan bola |
+| `foley.umbrella` | 1.61 | SoundReality · 423221 | Payung |
+| `foley.door_knock_alt` | 1.56 | Universfield · 291150 | Alternatif ketukan pintu |

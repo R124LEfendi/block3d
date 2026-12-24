@@ -5,6 +5,7 @@ import { placeModel } from "../models";
 import cast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
+import { react } from "../anim/direction";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { EXPRESSIONS } from "../avatar/faces";
@@ -83,7 +84,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const built = vfx.get(v.type)(v as Record<string, any>, seed + k * 101);
     scene.add(built.object);
     const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
-    return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
+    const hand = q.grip && actors[q.grip.actor]?.av.handAnchor(q.grip.side);
+    if(q.grip && !hand) throw Error("Invalid grip actor");
+    return { ...built, hand, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
   });
   const crowds = (spec.crowds ?? []).map((c, k) => {
     const built = buildCrowd({ ...c, seed: c.seed ?? seed + k });
@@ -94,17 +97,35 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     models?.forEach(update => update(local));
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      const u = a.lift ? Math.min(1,Math.max(0,local/a.lift[2])) : 0;
+      const step = a.stair;
+      const level = step ? step.from+(step.to-step.from)*Math.min(1,local/step.frames) : 0;
+      const y = step ? (level+0.86)*step.rise : a.lift ? a.lift[0]+(a.lift[1]-a.lift[0])*u*u*(3-2*u) : 0;
+      blob.visible = y < 0.3;
+      av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
         const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
         Object.assign(pose, evalClip(c.clip, t));
       }
+      // Free-heading sprints swing opposite arms. Keep authored stair and strafe poses.
+      if (path && a.yaw === undefined && a.clips?.some(c => c.clip === "runLeaning" && local >= c.at)) {
+        const stop = a.clips.find(c => c.clip === "plantAndCatch");
+        if (stop && local >= stop.at) {
+          const u = Math.min(1,(local-stop.at)/8);
+          av.root.rotation.y = at(stop.at-1)[3]*(1-u*u*(3-2*u));
+        } else {
+          pose.torsoPitch=9; pose.headPitch=-9;
+          pose["L.shoulderPitch"]=-.82*pose["L.hipPitch"];
+          pose["R.shoulderPitch"]=-.82*pose["R.hipPitch"];
+        }
+        const angle=THREE.MathUtils.degToRad(pose["L.hipPitch"]??0);
+        pose.rootY=2*Math.cos(angle)+.5*Math.abs(Math.sin(angle))-2+.65*Math.sin(angle)**2;
+      }
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
       const mouth = word ? TALK[(Math.floor((k - word[0]) / 3) + (word[1] - word[0] > 9 ? 0 : 1)) % TALK.length] : undefined;
-      if (word && k - word[0] < 3) pose.headPitch = (pose.headPitch ?? 0) + 4;   // a small nod on each word
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       // Keep the lowest corner of a swinging block leg on the walking plane.
@@ -112,8 +133,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         const angle = THREE.MathUtils.degToRad(pose["L.hipPitch"] ?? 0);
         pose.rootY = (pose.rootY ?? 0) + 2 * Math.cos(angle) + 0.5 * Math.abs(Math.sin(angle)) - 2;
       }
+      const look = a.reaction ? react(pose, a.reaction, local, a.look) : a.look;
+      if(step) pose.rootY=0.12*Math.abs(Math.sin(Math.PI*level));
       av.setPose(pose);
-      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || look ? { mouth, blink, look } : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);
     for (const c of crowds) c.update(local);
@@ -122,6 +145,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         const who = actors[v.follow], [x, z] = who.at(local - v.lag);
         v.object.position.set(x - who.a.pos[0], 0, z - who.a.pos[1]);
       }
+      if(v.hand) v.hand.getWorldPosition(v.object.position);
       v.update(local, camera);
     }
     for (const v of setFx) v.update(local, camera);

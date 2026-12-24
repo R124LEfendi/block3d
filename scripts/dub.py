@@ -8,7 +8,11 @@ ap.add_argument("project", type=Path)
 ap.add_argument("lang", choices=["id", "hi"])
 ap.add_argument("--edge-approved", action="store_true", help="Owner approved sending this script to Edge")
 ap.add_argument("--music", type=Path)
-ap.add_argument("--bed-db", type=float, default=28)
+ap.add_argument("--bed-db", type=float, default=None)
+ap.add_argument("--sfx-db", type=float)
+ap.add_argument("--ambience-db", type=float)
+ap.add_argument("--use-end-hold", action="store_true",
+                help="Allow the last line to use the picture hold without extending the video")
 a = ap.parse_args()
 p, lang = a.project, a.lang
 d = p / "dubs" / lang
@@ -18,7 +22,12 @@ final = json.loads((p/"final.json").read_text())["shots"]
 fps = final["fps"]
 sr = 48000
 starts = [round(n*sr/fps) for n in np.cumsum([0]+[s["frames"] for s in final["shots"]])]
-end = int(json.loads((p/"words.json").read_text())["speech_end"]*sr)
+timing = p/"words.json"
+end = int(json.loads(timing.read_text())["speech_end"]*sr)
+if a.use_end_hold:
+    end = starts[-1]
+    timing = d/"mix-timing.json"
+    timing.write_text(json.dumps({"speech_end": end/sr}))
 with (p/"dubs/lines.tsv").open() as f:
     rows = list(csv.DictReader(f, delimiter="\t"))
 indices = [int(r["shot"])-1 for r in rows]
@@ -69,8 +78,18 @@ for i, row in enumerate(rows):
     print(lang,shot+1,round(start/sr,2),round((start+len(audio))/sr,2),f"+{rate}%",text,flush=True)
     track[start:start+len(audio)] = audio
 save(d/"narration.wav",track)
-args = [sys.executable,"scripts/mix_audio.py",str(d/"narration.wav"),str(p/"words.json"),
+selection = p / "music.txt"
+if a.use_end_hold and not a.music and selection.is_file():
+    selected = selection.read_text().strip()
+    if selected:
+        a.music = Path("sfx") / (selected + ".wav")
+if a.bed_db is None:
+    piano = a.music.name == "bgm.piano_logo.wav" if a.music else selection.is_file() and selection.read_text().strip() == "bgm.piano_logo"
+    a.bed_db = 22 if piano else 28
+args = [sys.executable,"scripts/mix_audio.py",str(d/"narration.wav"),str(timing),
         str(d/"mix.wav"),"--sounds",str(p/"sounds.json"),"--sfx-dir","sfx","--bed-db",str(a.bed_db)]
+if a.sfx_db is not None: args.extend(["--sfx-db", str(a.sfx_db)])
+if a.ambience_db is not None: args.extend(["--ambience-db", str(a.ambience_db)])
 if a.music: args.extend(["--music",str(a.music)])
 subprocess.run(args,check=True)
 with wave.open(str(d/"mix.wav"),"rb") as f:

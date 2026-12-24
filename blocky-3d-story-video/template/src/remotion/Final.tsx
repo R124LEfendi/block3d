@@ -10,7 +10,7 @@ export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; 
 export const Final: React.FC<FinalProps> = ({ shots, captions, audio, scale }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     <CanvasHost program="reel" props={shots} scale={scale} />
-    <Captions captions={captions} />
+    {captions.length > 0 && <Captions captions={captions} />}
     {audio ? <Audio src={staticFile(audio)} /> : null}
   </AbsoluteFill>
 );

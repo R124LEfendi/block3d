@@ -5,6 +5,20 @@ import { z } from "zod";
 import { castFile } from "./cast";
 
 const v3 = z.tuple([z.number(), z.number(), z.number()]);
+export const clueParams = z.object({
+  type:z.literal("clueLight"), mode:z.enum(["torch","platform"]),
+  color:z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
+  range:z.number().min(1).max(100).optional(), angle:z.number().min(3).max(55).optional(),
+  shadow:z.boolean().optional(),
+  grip:z.object({actor:z.number().int().nonnegative(),side:z.enum(["L","R"])}).strict().optional(),
+  keys:z.array(z.object({f:z.number().int().nonnegative(),from:v3.optional(),to:v3,
+    power:z.number().min(0).max(500)}).strict()).min(2)
+}).strict().superRefine((p,ctx)=>{
+  p.keys.forEach((k,i)=>{
+    if(i && k.f-p.keys[i-1].f<6) ctx.addIssue({code:"custom",path:["keys",i],message:"Separate light keys by at least 6 frames"});
+    if(!!k.from===!!p.grip) ctx.addIssue({code:"custom",path:["keys",i],message:"Use a grip or key sources, never both"});
+  });
+});
 const camKey = z.object({ f: z.number(), pos: v3, target: v3, ease: z.string().optional() }).strict();
 const shake = z.object({
   f0: z.number(), f1: z.number(), ampDeg: z.tuple([z.number(), z.number()]),
@@ -14,6 +28,8 @@ const shake = z.object({
 export const actorSpec = z.object({
   /** key in the cast file */
   character: z.string(),
+  stair: z.object({from:z.number(),to:z.number(),rise:z.number().positive(),frames:z.number().positive()}).optional(),
+  lift: z.tuple([z.number(), z.number(), z.number().positive()]).optional(), // start height, end height, duration frames
   pos: z.tuple([z.number(), z.number()]), // x, z on the ground
   yaw: z.number().optional(), // degrees; 0 faces +Z
   /** clips layered in start order: a later clip overrides the channels it animates */
@@ -27,12 +43,32 @@ export const actorSpec = z.object({
   /** where the eyes look, as an offset of the pupils (x: + = to the viewer's right, y: + = down; about -0.05..0.05) */
   look: z.tuple([z.number(), z.number()]).optional(),
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
+  reaction: z.object({
+    at: z.number().int().nonnegative(), x: z.number().min(-1).max(1), y: z.number().min(-1).max(1),
+    eyesOnly: z.boolean().optional(), strength: z.number().min(0).max(1).optional(),
+  }).strict().optional(),
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear"]).optional(),
   propColor: z.string().optional(),
 }).strict();
+
+const sceneryParams = z.discriminatedUnion("place", [
+  z.object({
+    type: z.literal("scenery"), place: z.literal("street"),
+    day: z.boolean().optional(), wet: z.boolean().optional(), traffic: z.boolean().optional(),
+    school: z.boolean().optional(), shop: z.boolean().optional(), offset: z.number().int().nonnegative().optional(),
+    schoolName: z.string().trim().min(1).max(22).optional(), shopName: z.string().trim().min(1).max(22).optional(),
+    freeze: z.literal(false).optional(),
+  }).strict(),
+  z.object({
+    type: z.literal("scenery"), place: z.literal("laundry"),
+    freeze: z.boolean().optional(), offset: z.number().int().nonnegative().optional(),
+    day: z.literal(false).optional(), school: z.literal(false).optional(), shop: z.literal(false).optional(),
+    wet: z.literal(false).optional(), traffic: z.literal(false).optional(),
+  }).strict(),
+]);
 
 export const shotSpec = z.object({
   id: z.string(),
@@ -53,11 +89,29 @@ export const shotSpec = z.object({
       keys: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).min(1),
     }).strict().optional(),
   }).strict()).optional(),
-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
+  camera: z.object({
+    move: z.object({
+      from: z.number().int().nonnegative(), to: z.number().int().positive(),
+      arc: z.number().min(-25).max(25).optional(), push: z.number().min(-.3).max(.3).optional(),
+    }).strict().refine(m => m.to > m.from && !!(m.arc || m.push), "Camera move requires a duration and travel").optional(),
+    fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
-  vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
+  vfx: z.array(z.object({ type: z.string() }).passthrough().superRefine((fx, ctx) => {
+    if (fx.type === "clueLight") {
+      const light = clueParams.safeParse(fx);
+      if (!light.success) for(const issue of light.error.issues) ctx.addIssue(issue);
+      return;
+    }
+    if (fx.type !== "scenery") return;
+    const result = sceneryParams.safeParse(fx);
+    if (!result.success) {
+      for (const issue of result.error.issues) ctx.addIssue(issue);
+    } else if (result.data.school && result.data.shop) {
+      ctx.addIssue({code: "custom", message: "Choose a school or shop per shot"});
+    }
+  })).optional(),
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),

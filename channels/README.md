@@ -1,5 +1,7 @@
 # Dua channel YouTube
 
+Semua episode baru mengikuti [aturan format](../PRODUKSI.md). Drama bernarasi harus lebih dari 100 detik. Slapstick tanpa narasi dan dialog berdurasi 20–30 detik inklusif. Untuk slapstick lewati VO, caption ucapan dan dub. Gunakan satu mix efek per cerita dan pertahankan metadata tiap bahasa.
+
 Tulis satu cerita mandiri per channel yang diminta. Jika keduanya diminta, pilih dua premis berbeda. Sasaran penonton berusia di bawah 15 tahun. Jaga humor fisik tetap ringan dan perlihatkan akibatnya dengan jelas.
 
 | Elemen | Global | Indonesia |
@@ -8,7 +10,7 @@ Tulis satu cerita mandiri per channel yang diminta. Jika keduanya diminta, pilih
 | Folder proyek | `<slug>-global` | `<slug>-indonesia` |
 | Narasi, caption dan metadata | Inggris, `STORY_LANGUAGE=en` | Indonesia, `STORY_LANGUAGE=id` |
 | Preset `hero` | [global.json](global.json) | [indonesia.json](indonesia.json) |
-| Siluet | Poni berlapis menyamping, jaket lengan panjang | Rambut ikal pendek, kaus lengan pendek |
+| Siluet | Belah tengah `curtain`, jaket lengan panjang | Poni bergelombang `wavyFringe`, kaus lengan pendek |
 | Warna khas | Biru dan toska, sepatu terang | Kuning dan jingga, celana hijau tua |
 
 Kedua preset adalah rancangan awal. Uji lembar karakter siang dan malam, tampak dekat serta siluet kecil. Dapatkan persetujuan pemilik sebelum menjadikannya identitas tetap. Pertahankan ID `hero` ketika menambahkan pemeran lain agar arahan shot dapat dipakai ulang.
@@ -60,3 +62,7 @@ Periksa dari depan, tiga perempat, samping dan belakang. Putar adegan menoleh da
 ## Paket publikasi setiap episode
 
 Ikuti [paket bahasa dan judul](../PRODUKSI.md#paket-bahasa-dan-judul). Pubed tetap satu master Inggris dengan audio tambahan Indonesia dan Hindi. Cerita Rocky berdiri sendiri. Setiap bahasa mendapat judul dan hashtag sendiri.
+
+### Kandidat episode 6
+
+[Rocky](Rocky-06.json) memakai hoodie jingga R 07 dengan headphone. [Pubed](Pubed-06.json) memakai hoodie biru dengan emblem monyet, pisang dan telinga kecil pada tudung. Keduanya memakai resleting setengah terbuka. Tunggu persetujuan sebelum mengganti preset utama.

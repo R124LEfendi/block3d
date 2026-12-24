@@ -18,7 +18,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   angryTalk: { eyes: "open", brows: "angry", mouth: "smallD" }, // E04
   angryFrown: { eyes: "open", brows: "angry", mouth: "frown" }, // E05
   smug: { eyes: "halfLid", brows: "oneArch", mouth: "smirk" }, // E06
-  hollowShock: { eyes: "hollow", mouth: "grit" }, // E07
+  hollowShock: { eyes: "hollow", brows: "worried", mouth: "grit" }, // E07
   deadpan: { eyes: "lines", mouth: "wavy" }, // E08
   blank: { eyes: "open", mouth: "dash" }, // E09
   worried: { eyes: "open", brows: "worried", mouth: "frown", look: [0.03, 0] }, // E10
@@ -34,6 +34,16 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
 
 const INK = "#0b0b0b";
 
+// Legacy shots sometimes supplied head-turn values as pupil offsets.
+// Invalid gaze returns to centre. Keep valid diagonal gaze inside the sclera.
+export function pupilOffset(look?: [number, number]): [number, number] {
+  const [x,y] = look ?? [0,0];
+  const length = Math.hypot(x,y);
+  if (!Number.isFinite(length) || Math.max(Math.abs(x),Math.abs(y)) > .05) return [0,0];
+  const scale = .04 / Math.max(.04,length);
+  return [x*scale,y*scale];
+}
+
 /** draw a face on a square canvas of side S (transparent background) */
 export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}) => {
   const spec: FaceSpec = { ...base };
@@ -47,24 +57,26 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
   const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
-  const [lx, ly] = spec.look ?? [0, 0];
+  const [lx, ly] = pupilOffset(spec.look);
   const line = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(P(x), P(y)) : g.moveTo(P(x), P(y)))); g.stroke(); };
 
   ex.forEach((cx, i) => {
     const side = i === 0 ? -1 : 1; // -1 = viewer's left eye
     switch (spec.eyes) {
       case "open":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.046), 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.016), P(ey + ly - 0.018), P(0.015), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; // highlight
+      case "hollow": {
+        // Keep the legacy expression ID for existing cast and crowd files.
+        const startled = spec.eyes === "hollow";
+        const x = cx + lx * (startled ? .55 : 1);
+        const y = ey + ly * (startled ? .55 : 1);
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(startled ? .14 : er), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = INK; g.beginPath(); g.arc(P(x), P(y), P(startled ? .044 : .053), 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(x-.014), P(y-.016), P(.011), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
-      case "hollow":
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
-        break;
+      }
       case "halfLid":
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.04), P(0.042), 0, Math.PI * 2); g.fill();
+        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.053), P(0.042), 0, Math.PI * 2); g.fill();
         break;
       case "closedWavy":
         g.beginPath(); g.moveTo(P(cx - 0.1), P(ey)); g.quadraticCurveTo(P(cx - 0.04), P(ey - 0.05), P(cx), P(ey - 0.015));

@@ -95,5 +95,14 @@
  "ui.page": "../assets/library/pixabay/ui.page.mp3",
  "ui.pop": "../assets/library/pixabay/ui.pop.mp3",
  "ui.powerup": "../assets/library/pixabay/ui.powerup.mp3",
- "ui.success": "../assets/library/pixabay/ui.success.mp3"
+ "ui.success": "../assets/library/pixabay/ui.success.mp3",
+ "foley.door_slide_wood": "../assets/library/pixabay/foley.door_slide_wood.mp3",
+ "foley.toc_toc": "../assets/library/pixabay/foley.toc_toc.mp3",
+ "nature.bird_wings": "../assets/library/pixabay/nature.bird_wings.mp3",
+ "nature.dragon_wings": "../assets/library/pixabay/nature.dragon_wings.mp3",
+ "foley.washing_machine": "../assets/library/pixabay/foley.washing_machine.mp3",
+ "foley.soccer_kick": "../assets/library/pixabay/foley.soccer_kick.mp3",
+ "foley.umbrella": "../assets/library/pixabay/foley.umbrella.mp3",
+ "foley.door_knock_alt": "../assets/library/pixabay/foley.door_knock_alt.mp3",
+ "bgm.piano_logo": "../assets/library/pixabay/bgm.piano_logo.mp3"
 }

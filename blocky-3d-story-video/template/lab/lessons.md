@@ -84,3 +84,6 @@ H05 lama menutup pusat tetapi kulit muncul melingkar di tepi lengkung kepala. Gu
 
 ### Bentuk dan gerak rambut
 Pakai helai melengkung untuk sidePart, bob, long, ponytail dan bun. Lihat HairSheet dari depan, serong, belakang dan atas. Saat menilai long dan ponytail, cek juga putaran CastSheet bertubuh lengkap untuk melihat jarak rambut dari bahu. Jangan mengganti helai dengan balok saat mengoptimalkan render.
+
+## 06 · Perhatian dan ruang
+Episode 5 memasang notice pada frame awal 61 dari 85 kemunculan aktor. Mulai dengan clips kosong, beri reaksi pada pemicu. Hindari kelompok segaris dan kamera dari sumbu yang sama sepanjang cerita. Uji perpindahan fokus di ruang 3D. Cek jalur figuran dan sudut balik agar wajah tetap terbaca.

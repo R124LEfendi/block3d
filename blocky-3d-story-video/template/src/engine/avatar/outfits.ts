@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
 
 export type TorsoPrint =
+  | { kind:"hoodie"; color:string; badge:"rocky"|"monkey" }
   | { kind: "plain"; color: string }
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
@@ -54,6 +55,35 @@ export const torsoFront = (p: TorsoPrint) =>
   tex("tf" + JSON.stringify(p), 512, 512, (g) => {
     const S = 512;
     body(g, S, p);
+    if (p.kind === "hoodie") {
+      const dark="#152238",cream="#fff1c6";
+      function circle(x:number,y:number,r:number,color:string){
+        g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+      }
+      g.fillStyle=dark;g.beginPath();g.moveTo(157,0);g.lineTo(355,0);g.lineTo(256,154);g.fill();
+      g.strokeStyle=cream;g.lineWidth=7;g.stroke();
+      g.fillStyle=dark;g.fillRect(251,150,10,362);
+      for(let y=165;y<510;y+=9){g.fillStyle=cream;g.fillRect(252,y,8,3)}
+      g.fillStyle="#c7dbe5";g.fillRect(245,148,22,37);
+      for(const x of [67,445]){
+        g.strokeStyle=dark;g.beginPath();g.moveTo(x,350);g.lineTo(x<256?135:377,459);g.stroke();
+      }
+      hem(g,S,dark);
+      if(p.badge==="monkey"){
+        for(const x of [322,456]){circle(x,245,33,dark);circle(x,245,21,'#f19664')}
+        circle(389,244,76,dark);
+        for(const x of [363,415])circle(x,237,34,cream);
+        circle(389,266,42,cream);
+        for(const x of [367,411])circle(x,234,10,dark);
+        g.beginPath();g.arc(389,260,22,.24,2.9);g.stroke();
+        g.fillStyle="#ffe44c";g.font="900 45px sans-serif";g.fillText("PB",54,247);
+        g.beginPath();g.arc(88,260,38,.15,2.92);g.lineWidth=17;g.strokeStyle="#ffe44c";g.stroke();
+      }else{
+        g.fillStyle=dark;g.font="italic 900 107px sans-serif";g.fillText("R",56,294);
+        g.fillStyle=cream;g.font="italic 900 74px sans-serif";g.fillText("07",339,292);
+        g.fillStyle=dark;g.fillRect(327,306,134,10);
+      }
+    }
     if (p.kind === "varsity") {
       const trim = p.trim ?? "#f2efec";
       g.fillStyle = p.strip; g.fillRect(0.38 * S, 0, 0.205 * S, S);

@@ -60,7 +60,7 @@ Units are **studs**: an avatar is 5.2 tall, 2 wide (4 with arms). Ground is y = 
 - `character`: a key of `cast.json`. `pos`: [x, z] on the ground. `yaw`: degrees; 0 faces +Z (toward a camera that looks along -Z), 90 faces +X.
 - `clips`: gestures. Start each on a `word` (index) or at a local frame `at` (may be negative to start before the shot, so the pose is already held). A later clip overrides the joints it moves.
 - `faces`: expression swaps, on a `word` or at local frame `f`. Always give one at `f: 0`.
-- `talk`: `true` or `[firstWord, lastWord]`: the mouth follows the spoken words. `look`: `[x, y]` pupil offset. `blink`: `false` to stop the automatic blinking.
+- `talk`: `true` or `[firstWord, lastWord]`: the mouth follows the spoken words. `look`: `[x, y]` pupil offset (each axis within ±0.05, positive y down, use [0, 0] for centre). `blink`: `false` to stop the automatic blinking.
 - `to`: `[x, z]`: travel there over the whole shot; or `path`: `[{ "u" | "f" | "word", "pos": [x, z] }]`. Omit `yaw` to face the direction of travel. Use with a `walk` or `runLeaning` clip started before the shot (`"at": -100`).
 - `prop`: `"spear"` (a pole with a small flag in the right hand; `propColor` sets the flag).
 

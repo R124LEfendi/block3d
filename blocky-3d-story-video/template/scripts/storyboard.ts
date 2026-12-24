@@ -12,7 +12,7 @@ import path from "node:path";
 const dir = process.argv[2];
 if (!dir) { console.error("usage: npx tsx scripts/storyboard.ts projects/<name>"); process.exit(1); }
 const fin = JSON.parse(fs.readFileSync(path.join(dir, "final.json"), "utf8"));
-const { words } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { words: { w: string; t: number }[] };
+const { words } = !fin.captions.length ? {words: []} : JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { words: { w: string; t: number }[] };
 const sounds: { t: number; type: string }[] = fs.existsSync(path.join(dir, "sounds.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "sounds.json"), "utf8")) : [];
 const FPS = 30, shots: any[] = fin.shots.shots;
 
@@ -48,7 +48,7 @@ shots.forEach((s, i) => {
   boardShots.push({ ...rest, frames: 1, startAt: mid, motionBlur: "off" });
   let cap = "";
   for (const c of fin.captions) if (c.f <= start + mid) cap = c.w; else break;
-  boardCaps.push({ w: cap, f: i });
+  if (cap) boardCaps.push({ w: cap, f: i });
   labels.push({ n: i + 1, id: s.id, t: +(start / FPS).toFixed(2), dur: +(s.frames / FPS).toFixed(2), line, look: s.look, set: s.set, camera: describeCamera(s) });
   start = end;
 });

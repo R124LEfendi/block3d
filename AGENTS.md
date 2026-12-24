@@ -9,3 +9,5 @@ Untuk produksi cerita, mulai dengan [peta aset](UPGRADE.md), [alur kerja](PRODUK
 - Simpan MP3 Pixabay dan GLB di submodule privat `assets/library`. Simpan bukti pribadi di luar Git. Bedakan kredit draf dari kredit master yang sungguh dipakai. Jangan mengunggah, menerbitkan atau menjalankan TTS eksternal tanpa instruksi pemilik.
 - Sebelum persetujuan pemeran, jalankan `npx tsx scripts/test-hair.ts` dari studio. Buka `HairSheet` sesuai tahap 4 untuk semua pemeran termasuk figuran. Catat hasil tiap kolom. Jika ada lingkaran kulit, bagian tengah kosong atau duri terpisah, perbaiki dan ulangi pratinjau yang terdampak.
 - Setiap episode mengikuti bagian “Paket bahasa dan judul” di PRODUKSI.md. Pubed mendapat satu video Inggris dan dua trek audio tambahan (Indonesia dan Hindi). Rocky mendapat video Indonesia sendiri. Isi judul dan hashtag per bahasa, lalu jalankan `scripts/check-delivery.py` sebelum serah terima. Izin Edge untuk pilot tidak berlaku otomatis untuk naskah baru.
+
+For Windows migration and an optional Roblox Studio test, read [WINDOWS-ROBLOX.md](WINDOWS-ROBLOX.md).

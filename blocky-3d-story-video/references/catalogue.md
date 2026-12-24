@@ -18,7 +18,7 @@ Keys are lowercase names you choose; shots refer to them.
 
 | Part | Options |
 |---|---|
-| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `curtain`, `wavyFringe`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
+| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `curtain`, `wavyFringe`, `bun`, `curly`, `spikyTop`, `bald`, `windswept`, `twinTails`, `baseballCap`, `bucketHat`, `beret`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
 | `torso.kind` | `plain` {color} · `stripes` {color, color2, bands} · `plaid` {color, color2} · `varsity` {color, strip, trim}: an open jacket over a shirt, `strip` is the shirt colour · `coat` {color, trim}: a buttoned, belted coat with collar and pockets, `trim` = buttons and buckle |
 | `sleeves` | `color`; `length` 0 to 1 (0.4 = short sleeves, rest is skin); `cuff` = a striped cuff colour. Omit for sleeves matching the torso |
 | `legs` | `color`; `length` below 1 = shorts; `shoes` |
@@ -47,7 +47,7 @@ No actor should keep one expression for more than about a second: add a second `
 | `angryTalk` | slanted brows, open mouth | stating a rule |
 | `angryFrown` | slanted brows, frown | disapproval |
 | `grittedAngry` | slanted brows, bared teeth | rage |
-| `hollowShock` | solid black eyes with a white dot, tight mouth | dread, the bad news |
+| `hollowShock` | wide white eyes with dark pupils, raised brows and a tight mouth | dread, the bad news |
 | `scream` | huge open mouth with teeth | panic |
 | `worried` | brows up in the middle, small frown, eyes aside | unease |
 | `nervous` | worried brows, zig-zag mouth | the cliffhanger |

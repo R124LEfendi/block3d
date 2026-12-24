@@ -2,6 +2,7 @@
 // (so arcs keep their radius and a linear ease on distance gives the constant %-per-frame creep measured on the
 // reference), plus additive shake. Pure function of the (possibly fractional) local frame.
 import * as THREE from "three";
+import { moveProgress, type Move } from "../anim/direction";
 import { ease } from "../core/ease";
 import { hash01 } from "../core/rng";
 
@@ -9,7 +10,7 @@ export type V3 = [number, number, number];
 export type CamKey = { f: number; pos: V3; target: V3; ease?: string };
 /** alt = sign flips every frame (15 Hz, as measured); random = redrawn every frame from a hash */
 export type Shake = { f0: number; f1: number; ampDeg: [number, number]; mode?: "alt" | "random"; decay?: number; bursts?: number };
-export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number };
+export type CameraSpec = { move?: Move; fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number };
 
 const d2r = Math.PI / 180;
 const va = new THREE.Vector3(), vb = new THREE.Vector3(), tgt = new THREE.Vector3();
@@ -27,6 +28,11 @@ export const evalCamera = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: nu
   let dTheta = sb.theta - sa.theta;
   dTheta = Math.atan2(Math.sin(dTheta), Math.cos(dTheta));
   s.set(sa.radius * Math.pow(sb.radius / sa.radius, e), sa.phi + (sb.phi - sa.phi) * e, sa.theta + dTheta * e);
+  if (spec.move) {
+    const u = moveProgress(spec.move, f);
+    s.radius *= 1 - u * (spec.move.push ?? 0);
+    s.theta += u * (spec.move.arc ?? 0) * d2r;
+  }
   cam.position.setFromSpherical(s).add(tgt);
   cam.up.set(0, 1, 0);
   cam.lookAt(tgt);

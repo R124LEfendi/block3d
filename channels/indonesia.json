@@ -1,7 +1,7 @@
 {
   "hero": {
     "skin": "#B97C50",
-    "hair": { "style": "curly", "color": "#231811" },
+    "hair": { "style": "wavyFringe", "color": "#231811" },
     "outfit": {
       "torso": { "kind": "stripes", "color": "#F7AE26", "color2": "#C45625", "bands": 3 },
       "sleeves": { "color": "#F7AE26", "length": 0.55, "cuff": "#803D24" },

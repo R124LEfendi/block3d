@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "skin": "#F1AE79",
+    "hair": {
+      "style": "wavyFringe",
+      "color": "#231811"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "hoodie",
+        "color": "#FF9326",
+        "badge": "rocky"
+      },
+      "sleeves": {
+        "color": "#FFAE32",
+        "cuff": "#142239"
+      },
+      "legs": {
+        "color": "#154D47",
+        "shoes": "#502C22"
+      }
+    }
+  }
+}
